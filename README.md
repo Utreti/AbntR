@@ -24,6 +24,7 @@ e mostra o que escrever no arquivo `.qmd` e o resultado no documento.
   com `` `r objeto` ``, tabela, gráfico, equação preenchida com os
   coeficientes estimados e frases que mudam com o resultado.
 
+
 ## Normas e versões
 
 Normas seguidas (edições vigentes em dezembro de 2026; confira se há
@@ -76,6 +77,10 @@ O Apêndice A do PDF registra as versões usadas em cada renderização.
 
 Copie `instituicoes/modelo.yml`, preencha os dados e troque o arquivo em
 `metadata-files` no `_quarto.yml`. Nada mais precisa mudar.
+
+## Pdf gerado pelo modelo para referência
+
+https://github.com/Utreti/AbntR/releases/latest/download/Modelo-AbntR.pdf
 
 ## Base técnica
 
