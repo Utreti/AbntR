@@ -1,0 +1,74 @@
+---
+execute:
+  freeze: false   # sempre recalculado: registra a máquina e a data de cada renderização
+---
+
+# Ambiente de execução e dependências {#sec-apendice-sessao}
+
+```{r}
+#| label: setup
+#| include: false
+source("R/_setup.R")
+
+versao_de <- function(comando, argumento = "--version") {
+  saida <- tryCatch(suppressWarnings(system2(comando, argumento, stdout = TRUE, stderr = TRUE)),
+                    error = function(e) character(0))
+  if (length(saida) == 0) "não identificada" else saida[1]
+}
+versao_quarto <- versao_de("quarto")
+versao_latex  <- versao_de("lualatex")
+data_render   <- format(Sys.Date(), "%d/%m/%Y")
+sistema       <- Sys.info()[["sysname"]]
+
+pacotes <- c("knitr", "rmarkdown", "ggplot2", "scales", "kableExtra",
+             "modelsummary", "WDI", "renv", "tinytex")
+versoes <- data.frame(
+  Pacote = pacotes,
+  Versão = vapply(pacotes, function(p) {
+    if (requireNamespace(p, quietly = TRUE)) as.character(packageVersion(p)) else "não instalado"
+  }, character(1))
+)
+
+dependencias_latex <- data.frame(
+  Item = c("Motor", "Classe do documento", "Fonte", "Pacotes do formato",
+           "Pacotes carregados pelo Quarto", "Programa auxiliar"),
+  Detalhe = c("LuaLaTeX (lualatex)",
+              "memoir",
+              "TeX Gyre Termes (pacote tex-gyre), via fontspec e unicode-math",
+              "etoolbox, indentfirst, graphicx, array, pdfpages, caption, icomma",
+              "babel, geometry, hyperref, xcolor, booktabs, longtable, float, amsmath, setspace, entre outros (a lista exata depende da versão do Quarto)",
+              "makeindex (índice remissivo)")
+)
+```
+
+Este apêndice registra o ambiente em que o documento foi gerado, para que os resultados possam ser reproduzidos. O modelo foi escrito com as versões indicadas na Seção [-@sec-versoes]. Esta cópia foi gerada em `r data_render`, no sistema `r sistema`, com:
+
+a) `r R.version.string`;
+b) Quarto, versão `r versao_quarto`;
+c) LaTeX: `r versao_latex`.
+
+Os pacotes do R usados estão na @tbl-versoes. O @qdr-latex resume as dependências do LaTeX. Todas são instaladas pelo script `R/instalar_pacotes.R` ou automaticamente na primeira renderização.
+
+::: {#tbl-versoes}
+
+```{r}
+#| label: tab-versoes
+knitr::kable(versoes, row.names = FALSE, booktabs = TRUE)
+```
+
+[Elaborado pelo autor.]{.fonte}
+
+Versões dos pacotes do R
+:::
+
+::: {#qdr-latex}
+
+```{r}
+#| label: quadro-latex
+quadro(dependencias_latex, larguras = c("4.5cm", "9.5cm"))
+```
+
+[Elaborado pelo autor.]{.fonte}
+
+Dependências do LaTeX
+:::

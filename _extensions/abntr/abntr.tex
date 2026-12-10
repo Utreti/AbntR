@@ -1,0 +1,410 @@
+% =====================================================================
+% abntr.tex
+% Estilo ABNT para trabalhos acadêmicos (TCC, dissertação, tese) em Quarto.
+% Configuração padrão: PPGE/FCE/UFRGS. Os dados da instituição ficam em
+% instituicoes/*.yml; este arquivo define só a aparência.
+%
+% Construído sobre a classe `memoir` (a mesma base do abnTeX2), sem
+% depender do abnTeX2 nem do abntex2cite/biblatex-abnt. As citações e
+% referências são geradas pelo citeproc do Quarto com o estilo CSL da
+% Biblioteca Central da UFRGS (NBR 10520:2023 e NBR 6023:2025).
+%
+% Normas consideradas:
+%   ABNT NBR 14724:2024 (trabalhos acadêmicos - apresentação)
+%   ABNT NBR 6024:2012  (numeração progressiva das seções)
+%   ABNT NBR 6027:2012  (sumário)
+%   ABNT NBR 6028:2021  (resumo)
+%   ABNT NBR 10520:2023 (citações)
+%   Modelo de dissertação/tese do PPGE/UFRGS (Word, 2021), usado como padrão
+%
+% Agradecimento: construído com inspiração no formato abnt, de Daniel
+% Vartanian (https://github.com/danielvartan/abnt).
+% =====================================================================
+
+\makeatletter
+
+% ---------------------------------------------------------------------
+% Pacotes auxiliares
+% ---------------------------------------------------------------------
+\usepackage{etoolbox}
+\usepackage{indentfirst}   % recuo também no primeiro parágrafo da seção
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{pdfpages}      % ficha catalográfica em PDF (SABi)
+\usepackage{caption}       % carregado antes do Quarto, que então o reutiliza
+\usepackage{icomma}        % vírgula decimal em fórmulas: $3,93$ sem espaço extra
+
+% O memoir emula o pacote setspace, mas não define \setstretch, que o
+% template do Quarto usa para `linestretch`. Equivalente no memoir:
+\providecommand{\setstretch}[1]{\setSpacing{#1}}
+
+% ---------------------------------------------------------------------
+% Medidas gerais (NBR 14724:2024, 5.1 a 5.3)
+% ---------------------------------------------------------------------
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0pt}
+
+% Fonte menor e uniforme: citações longas, notas, paginação, ficha,
+% legendas e fontes das ilustrações e tabelas.
+\newcommand{\fontereduzida}{\fontsize{10}{12}\selectfont}
+
+% Largura da coluna de números no sumário (alinha todos os títulos
+% pelo indicativo numérico mais extenso, NBR 6027).
+\newlength{\abntr@tocnum}
+\setlength{\abntr@tocnum}{4.8em}
+
+% ---------------------------------------------------------------------
+% Paginação: algarismos arábicos no canto superior direito,
+% a partir da primeira folha da parte textual (NBR 14724:2024, 5.3).
+% ---------------------------------------------------------------------
+\makepagestyle{abntr}
+\makeevenhead{abntr}{}{}{\fontereduzida\thepage}
+\makeoddhead{abntr}{}{}{\fontereduzida\thepage}
+\makeevenfoot{abntr}{}{}{}
+\makeoddfoot{abntr}{}{}{}
+
+\newcommand{\abntrpretextual}{%
+  \pagestyle{empty}%
+  \aliaspagestyle{chapter}{empty}%
+}
+\newcommand{\abntrtextual}{%
+  \clearpage
+  \pagestyle{abntr}%
+  \aliaspagestyle{chapter}{abntr}%
+  \@mainmattertrue
+  \setcounter{secnumdepth}{4}% cinco níveis: 1, 1.1, 1.1.1, 1.1.1.1, 1.1.1.1.1
+}
+
+% O Quarto chama \frontmatter, \mainmatter e \backmatter em livros.
+% As versões do memoir reiniciam a numeração (romanos/arábicos), o que
+% contraria a ABNT: as folhas são contadas desde a folha de rosto.
+\renewcommand{\frontmatter}{\abntrpretextual}
+\renewcommand{\mainmatter}{\abntrtextual}
+\renewcommand{\backmatter}{\clearpage}
+
+% Figuras e tabelas numeradas sequencialmente no documento (Figura 1,
+% Figura 2...), sem reiniciar a cada capítulo.
+\AtBeginDocument{%
+  \counterwithout{figure}{chapter}%
+  \counterwithout{table}{chapter}%
+  \@ifundefined{c@quadro}{}{%
+    \counterwithout{quadro}{chapter}%
+    \renewcommand{\thequadro}{\arabic{quadro}}}%
+}
+
+% ---------------------------------------------------------------------
+% Seções primárias (capítulos) - NBR 6024 e modelo PPGE/UFRGS
+%   numeradas: alinhadas à esquerda, MAIÚSCULAS, negrito;
+%   sem indicativo numérico (Resumo, Sumário, Referências...): centralizadas;
+%   apêndices/anexos: "APÊNDICE A – TÍTULO", centralizados.
+% Sempre em página nova (NBR 14724:2024, 5.2.2).
+% ---------------------------------------------------------------------
+\newif\ifabntr@nonum
+\newlength{\abntr@hang}
+
+\makechapterstyle{abntr}{%
+  \setlength{\beforechapskip}{0pt}%
+  \setlength{\midchapskip}{0pt}%
+  \setlength{\afterchapskip}{\baselineskip}%
+  \renewcommand{\chapterheadstart}{}%
+  \renewcommand{\printchaptername}{}%
+  \renewcommand{\chapternamenum}{}%
+  \renewcommand{\printchapternum}{\global\abntr@nonumfalse}%
+  \renewcommand{\afterchapternum}{}%
+  \renewcommand{\printchapternonum}{\global\abntr@nonumtrue}%
+  \renewcommand{\printchaptertitle}[1]{%
+    \normalfont\normalsize\bfseries
+    \ifabntr@nonum
+      \centering\MakeUppercase{##1}%
+    \else
+      \ifanappendix
+        \centering\MakeUppercase{\@chapapp}\space\thechapter\space
+          \textendash\space\MakeUppercase{##1}%
+      \else
+        \raggedright
+        \settowidth{\abntr@hang}{\thechapter\hspace{0.5em}}%
+        \hangindent\abntr@hang\hangafter=1
+        \thechapter\hspace{0.5em}\MakeUppercase{##1}%
+      \fi
+    \fi
+    \par}%
+  \renewcommand{\afterchaptertitle}{\par\nobreak\vskip\afterchapskip}%
+}
+\chapterstyle{abntr}
+
+% ---------------------------------------------------------------------
+% Seções secundárias a quinárias (NBR 6024 e modelo PPGE/UFRGS)
+%   2.1      SEÇÃO SECUNDÁRIA   (maiúsculas, sem negrito)
+%   2.1.1    Seção terciária    (negrito)
+%   2.1.1.1  Seção quaternária  (normal)
+%   2.1.1.1.1 Seção quinária    (itálico)
+% Separadas do texto por um espaço de 1,5 linha.
+% ---------------------------------------------------------------------
+\setsecnumformat{\csname the#1\endcsname\hspace{0.5em}}
+
+\setsecheadstyle{\normalfont\normalsize\raggedright\MakeUppercase}
+\setbeforesecskip{\baselineskip}
+\setaftersecskip{\baselineskip}
+
+\setsubsecheadstyle{\normalfont\normalsize\raggedright\bfseries}
+\setbeforesubsecskip{\baselineskip}
+\setaftersubsecskip{\baselineskip}
+
+\setsubsubsecheadstyle{\normalfont\normalsize\raggedright}
+\setbeforesubsubsecskip{\baselineskip}
+\setaftersubsubsecskip{\baselineskip}
+
+\setparaheadstyle{\normalfont\normalsize\raggedright\itshape}
+\setbeforeparaskip{\baselineskip}
+\setafterparaskip{\baselineskip}   % positivo = título em linha própria
+
+\maxsecnumdepth{paragraph}
+\setsecnumdepth{paragraph}
+
+% ---------------------------------------------------------------------
+% Sumário (NBR 6027): indicativos à esquerda, títulos alinhados pelo
+% indicativo mais extenso, mesma grafia usada no texto.
+% ---------------------------------------------------------------------
+\settocdepth{paragraph}
+\setlength{\cftbeforechapterskip}{0.35em}
+
+\renewcommand{\cftchapterfont}[1]{\normalfont\bfseries\MakeUppercase{#1}}
+\renewcommand{\cftchapterpagefont}{\normalfont\bfseries}
+\renewcommand{\cftchapterleader}{\normalfont\cftdotfill{\cftdotsep}}
+\renewcommand{\cftchapterdotsep}{\cftdotsep}
+\setlength{\cftchapterindent}{0pt}
+\setlength{\cftchapternumwidth}{\abntr@tocnum}
+
+\renewcommand{\cftsectionfont}[1]{\normalfont\MakeUppercase{#1}}
+\renewcommand{\cftsectionpagefont}{\normalfont}
+\setlength{\cftsectionindent}{0pt}
+\setlength{\cftsectionnumwidth}{\abntr@tocnum}
+
+\renewcommand{\cftsubsectionfont}{\normalfont\bfseries}
+\renewcommand{\cftsubsectionpagefont}{\normalfont\bfseries}
+\setlength{\cftsubsectionindent}{0pt}
+\setlength{\cftsubsectionnumwidth}{\abntr@tocnum}
+
+\renewcommand{\cftsubsubsectionfont}{\normalfont}
+\renewcommand{\cftsubsubsectionpagefont}{\normalfont}
+\setlength{\cftsubsubsectionindent}{0pt}
+\setlength{\cftsubsubsectionnumwidth}{\abntr@tocnum}
+
+\renewcommand{\cftparagraphfont}{\normalfont\itshape}
+\renewcommand{\cftparagraphpagefont}{\normalfont}
+\setlength{\cftparagraphindent}{0pt}
+\setlength{\cftparagraphnumwidth}{\abntr@tocnum}
+
+% Não exibir no sumário a "parte" que o Quarto cria antes dos apêndices.
+\renewcommand*{\l@part}[2]{}
+
+% Seções sem indicativo numérico (Referências etc.) entram no sumário
+% alinhadas aos títulos, e não aos números. O Quarto/Pandoc escreve
+% \chapter*{...} seguido de \addcontentsline; aqui se insere um
+% \numberline{} vazio para ocupar a coluna dos números.
+\newif\ifabntr@starchap
+\pretocmd{\@m@mschapter}{\global\abntr@starchaptrue}{}{}
+\pretocmd{\@m@mchapter}{\global\abntr@starchapfalse}{}{}
+\AtBeginDocument{%
+  \let\abntr@addcontentsline\addcontentsline
+  \renewcommand{\addcontentsline}[3]{%
+    \ifabntr@starchap
+      \global\abntr@starchapfalse
+      \def\abntr@tmpa{#2}\def\abntr@tmpb{chapter}%
+      \ifx\abntr@tmpa\abntr@tmpb
+        \abntr@addcontentsline{#1}{#2}{\protect\numberline{}#3}%
+      \else
+        \abntr@addcontentsline{#1}{#2}{#3}%
+      \fi
+    \else
+      \abntr@addcontentsline{#1}{#2}{#3}%
+    \fi}%
+}
+
+% Apêndices e anexos no sumário: "APÊNDICE A – TÍTULO", alinhados aos
+% títulos das seções.
+\newcommand{\abntr@tocapname}{}
+\newcommand{\abntrtocapname}[1]{\renewcommand{\abntr@tocapname}{#1}}
+\renewcommand*{\l@appendix}[2]{%
+  \begingroup
+    \renewcommand*{\chapternumberlinebox}[2]{\mbox{##2}}%
+    \renewcommand*{\cftchapterpresnum}{\abntr@tocapname\space}%
+    \renewcommand*{\cftchapteraftersnum}{\space\textendash\space}%
+    \setlength{\cftchapterindent}{\abntr@tocnum}%
+    \setlength{\cftchapternumwidth}{0pt}%
+    \l@chapapp{#1}{#2}{}%
+  \endgroup}
+
+\let\abntr@memappendix\appendix
+\renewcommand{\appendix}{%
+  \abntr@memappendix
+  \addtocontents{toc}{\protect\abntrtocapname{\appendixname}}%
+}
+
+% Anexos: use `\anexos` (bloco LaTeX bruto) antes do primeiro anexo.
+\providecommand{\anexoname}{Anexo}
+\newcommand{\anexos}{%
+  \clearpage
+  \setcounter{chapter}{0}%
+  \gdef\@chapapp{\anexoname}%
+  \renewcommand{\appendixname}{\anexoname}%
+  \addtocontents{toc}{\protect\abntrtocapname{\anexoname}}%
+}
+
+% ---------------------------------------------------------------------
+% Listas de ilustrações e de tabelas: "Figura 1 – Título ..... p."
+% ---------------------------------------------------------------------
+\renewcommand{\cftfigurepresnum}{\figurename\space}
+\renewcommand{\cftfigureaftersnum}{\space\textendash}
+\renewcommand{\cfttablepresnum}{\tablename\space}
+\renewcommand{\cfttableaftersnum}{\space\textendash}
+\setlength{\cftfigureindent}{0pt}
+\setlength{\cfttableindent}{0pt}
+\setlength{\cftbeforefigureskip}{0pt}
+\setlength{\cftbeforetableskip}{0pt}
+\AtBeginDocument{%
+  \settowidth{\cftfigurenumwidth}{\figurename\space 99\space\textendash\space}%
+  \settowidth{\cfttablenumwidth}{\tablename\space 99\space\textendash\space}%
+}
+
+% ---------------------------------------------------------------------
+% Lista de quadros (NBR 14724:2024, 4.2.1.11): "Quadro 1 – Título ..... p."
+% O Quarto cria o ambiente `quadro` (crossref custom, chave `qdr`); a
+% lista é composta aqui, no mesmo formato das listas de figuras e tabelas.
+% ---------------------------------------------------------------------
+\newlength{\abntr@qnum}
+\AtBeginDocument{\settowidth{\abntr@qnum}{Quadro\space 99\space\textendash\space}}
+\def\l@quadro#1#2{%
+  \begingroup
+    \def\numberline##1{\hb@xt@\@tempdima{Quadro\space##1\space\textendash\hfil}}%
+    \@dottedtocline{1}{0pt}{\abntr@qnum}{#1}{#2}%
+  \endgroup}
+\newcommand{\listadequadros}{%
+  \abntrtitulopretextual{Lista de quadros}%
+  {\setstretch{1}\@starttoc{loq}}}
+
+% ---------------------------------------------------------------------
+% Legendas: identificação acima ("Tabela 1 – Título"), fonte abaixo,
+% fonte reduzida, alinhamento único em todo o documento
+% (NBR 14724:2024, 5.8 e 5.9).
+% ---------------------------------------------------------------------
+\DeclareCaptionFont{abntrreduzida}{\fontereduzida}
+\captionsetup{
+  labelsep=endash,
+  font=abntrreduzida,
+  justification=centering,
+  singlelinecheck=false,
+  skip=4pt
+}
+
+% Fonte e nota de ilustrações/tabelas. No Quarto, use
+% [Texto da fonte.]{.fonte}  e  [Texto da nota.]{.nota}
+\newcommand{\fonte}[1]{%
+  \par\vspace{2pt}{\centering\fontereduzida Fonte: #1\par}}
+\newcommand{\nota}[1]{%
+  \par{\centering\fontereduzida Nota: #1\par}}
+
+% Tabelas e quadros em espaçamento simples e fonte reduzida.
+\AtBeginEnvironment{table}{\fontereduzida\setstretch{1}}
+\AtBeginEnvironment{quadro}{\fontereduzida\setstretch{1}\centering}
+\AtBeginEnvironment{longtable}{\fontereduzida\setstretch{1}}
+
+% Tabelas longas: o Pandoc põe o \caption no cabeçalho da longtable, que se
+% repete em cada página de continuação e grava uma nova entrada na Lista de
+% Tabelas a cada página. Ao compor a lista, entradas repetidas (mesmo número
+% e mesma legenda) são ignoradas: fica só a primeira, com a página de início.
+\AtBeginDocument{%
+  \expandafter\let\expandafter\abntrLoTentrada\csname l@table\endcsname
+  \expandafter\def\csname l@table\endcsname#1#2{%
+    \expandafter\ifx\csname abntrlot:\detokenize{#1}\endcsname\relax
+      \expandafter\gdef\csname abntrlot:\detokenize{#1}\endcsname{}%
+      \abntrLoTentrada{#1}{#2}%
+    \fi}}
+
+% ---------------------------------------------------------------------
+% Alíneas e subalíneas (NBR 14724:2024 e NBR 6024): alíneas com letras
+% (a, b, c) e subalíneas com hífen. Listas com marcador usam o travessão.
+% ---------------------------------------------------------------------
+\renewcommand{\labelitemi}{\textendash}
+\renewcommand{\labelitemii}{\textendash}
+
+% ---------------------------------------------------------------------
+% Citações diretas com mais de três linhas (NBR 10520:2023, 7.1.2):
+% recuo de 4 cm, fonte menor, espaçamento simples, sem aspas.
+% No Quarto, basta usar o bloco de citação do Markdown (`> texto`).
+% ---------------------------------------------------------------------
+\renewenvironment{quote}{%
+  \par\setstretch{1}%
+  \list{}{%
+    \setlength{\leftmargin}{4cm}%
+    \setlength{\rightmargin}{0pt}%
+    \setlength{\listparindent}{0pt}%
+    \setlength{\itemindent}{0pt}%
+    \setlength{\parsep}{0pt}%
+    \setlength{\topsep}{\baselineskip}}%
+  \item\relax\fontereduzida}
+  {\endlist}
+
+% ---------------------------------------------------------------------
+% Notas de rodapé: fonte menor e espaçamento simples.
+% ---------------------------------------------------------------------
+\renewcommand{\foottextfont}{\fontereduzida\setstretch{1}}
+% Filete de 5 cm, alinhado à margem esquerda (NBR 14724:2024, 5.2.1).
+\renewcommand{\footnoterule}{\kern-3pt\hrule width 5cm\kern 2.6pt}
+\setlength{\footmarkwidth}{1em}
+\setlength{\footmarksep}{-1em}
+\setlength{\footparindent}{0pt}
+
+% ---------------------------------------------------------------------
+% Referências (NBR 6023:2025): alinhadas à esquerda,
+% espaçamento simples, separadas por uma linha em branco simples.
+% Sobrescreve o ambiente criado pelo Quarto/Pandoc para o citeproc.
+% ---------------------------------------------------------------------
+\AtBeginDocument{%
+  \@ifundefined{CSLReferences}{}{%
+    \renewenvironment{CSLReferences}[2]{%
+      \par\setstretch{1}\raggedright
+      \begin{list}{}{%
+        \setlength{\itemindent}{0pt}%
+        \setlength{\leftmargin}{0pt}%
+        \setlength{\parsep}{0pt}%
+        \setlength{\itemsep}{\baselineskip}}}
+      {\end{list}}%
+  }%
+}
+
+% ---------------------------------------------------------------------
+% Índice remissivo (opcional, NBR 6034): marque os termos no texto com
+% \index{termo} e inclua capitulos/indice.tex no fim (ver _quarto.yml).
+% ---------------------------------------------------------------------
+\makeindex
+\noindexintoc   % a entrada no sumário é feita em capitulos/indice.tex, alinhada
+\AtBeginDocument{\renewcommand{\indexname}{Índice}}
+
+% ---------------------------------------------------------------------
+% Elementos pré-textuais
+% ---------------------------------------------------------------------
+
+% Título sem indicativo numérico, fora do sumário (resumo, listas...).
+\newcommand{\abntrtitulopretextual}[1]{%
+  \chapter*{#1}%
+  \global\abntr@starchapfalse
+}
+
+% Bloco de natureza do trabalho: do meio da mancha à margem direita.
+\newenvironment{abntrnatureza}{%
+  \par\noindent\hspace*{0.5\textwidth}%
+  \begin{minipage}[t]{0.5\textwidth}\setstretch{1}\justifying}
+  {\end{minipage}\par}
+
+% Dedicatória e epígrafe: parte inferior da folha, do meio da mancha
+% à margem direita (NBR 14724:2024, 4.2.1.7).
+\newenvironment{abntrinferiordireita}{%
+  \clearpage\null\vfill\par\noindent\hspace*{0.5\textwidth}%
+  \begin{minipage}[b]{0.5\textwidth}\setstretch{1.5}}
+  {\end{minipage}\par\clearpage}
+
+\providecommand{\justifying}{%
+  \rightskip=0pt \leftskip=0pt \parfillskip=0pt plus 1fil\relax}
+
+\makeatother

@@ -1,0 +1,16 @@
+# Glossário {.unnumbered}
+
+Bloco de código (*chunk*)
+:   Trecho de código R, entre três crases, executado quando o documento é renderizado.
+
+Citeproc
+:   Processador que transforma as chaves de citação em chamadas e referências no estilo escolhido.
+
+LaTeX
+:   Sistema de composição tipográfica usado pelo Quarto para gerar o PDF.
+
+Renderizar
+:   Executar o código e montar o documento final a partir dos arquivos `.qmd`.
+
+Reprodutibilidade
+:   Possibilidade de obter os mesmos resultados a partir dos mesmos dados e do mesmo código.

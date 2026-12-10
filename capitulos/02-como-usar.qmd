@@ -1,0 +1,177 @@
+# Como usar o modelo {#sec-como-usar}
+
+Este capítulo é um passo a passo para quem nunca usou R, Quarto ou LaTeX. Ele mostra o que instalar no Windows e no Linux, como abrir o projeto, como gerar o PDF e como escrever o trabalho no dia a dia. Siga as seções na ordem; a instalação só precisa ser feita uma vez em cada computador.
+
+## O que é cada programa
+
+O trabalho é escrito com quatro programas, cada um com uma função:
+
+a) R: a linguagem que faz os cálculos, as tabelas e os gráficos;
+b) RStudio: o programa onde você abre o projeto, escreve o texto e manda gerar o PDF. É o único que você vai usar diretamente;
+c) Quarto: junta o texto e os resultados do R e produz o documento [@quarto2022];
+d) LaTeX (TinyTeX): monta o PDF com a formatação da ABNT. Funciona em segundo plano.
+
+Para as referências, recomenda-se ainda o Zotero, com a extensão Better BibTeX (@sec-zotero).
+
+## Instalação no Windows {#sec-instalacao-windows}
+
+a) R: acesse <https://cran.r-project.org>, clique em "Download R for Windows", depois em "base" e no link de download. Abra o arquivo baixado e aceite as opções padrão em todas as telas;
+b) RStudio: acesse <https://posit.co/download/rstudio-desktop/>, baixe a versão para Windows e instale com as opções padrão;
+c) Quarto: acesse <https://quarto.org/docs/get-started/>, baixe o instalador para Windows (arquivo `.msi`) e instale com as opções padrão. O RStudio já traz uma cópia do Quarto, mas a instalação separada permite usar o comando `quarto` no terminal;
+d) pacotes do R e LaTeX: abra o RStudio, abra o projeto (@sec-abrir) e rode o arquivo `R/instalar_pacotes.R` (@sec-pacotes).
+
+O modelo precisa do Quarto 1.4 ou mais recente (os quadros usam um recurso introduzido nessa versão). Para conferir a versão instalada, digite `quarto --version` no terminal.
+
+Evite pastas com espaços ou acentos no caminho do projeto, como `C:\Users\João\Meus Documentos`. Prefira algo como `C:\trabalhos\AbntR`.
+
+## Instalação no Linux {#sec-instalacao-linux}
+
+Os comandos abaixo valem para Ubuntu, Debian e derivados (como Linux Mint). Abra o Terminal e digite um comando por vez; o sistema pedirá a sua senha.
+
+a) R e as bibliotecas do sistema de que os pacotes do R precisam para ser compilados:
+
+```bash
+sudo apt update
+sudo apt install r-base r-base-dev libcurl4-openssl-dev libssl-dev \
+  libxml2-dev libfontconfig1-dev libfreetype6-dev libharfbuzz-dev \
+  libfribidi-dev libpng-dev libtiff5-dev libjpeg-dev
+```
+
+b) RStudio: acesse <https://posit.co/download/rstudio-desktop/>, baixe o arquivo `.deb` da sua versão do Ubuntu e instale com o comando abaixo, na pasta onde o arquivo foi salvo (troque o nome pelo do arquivo baixado):
+
+```bash
+sudo apt install ./rstudio-*.deb
+```
+
+c) Quarto: acesse <https://quarto.org/docs/get-started/>, baixe o arquivo `.deb` e instale da mesma forma:
+
+```bash
+sudo apt install ./quarto-*.deb
+```
+
+d) pacotes do R e LaTeX: abra o RStudio, abra o projeto (@sec-abrir) e rode o arquivo `R/instalar_pacotes.R` (@sec-pacotes).
+
+No Fedora, troque `apt` por `dnf`, `r-base r-base-dev` por `R` e os nomes das bibliotecas pelos equivalentes terminados em `-devel` (por exemplo, `libcurl-devel`).
+
+## Abrir o projeto {#sec-abrir}
+
+Copie a pasta `AbntR` para um lugar fixo do computador e dê a ela o nome do seu trabalho, se quiser. No RStudio, use o menu *File* > *Open Project...* e escolha o arquivo `AbntR.Rproj` dentro da pasta. O RStudio passa a trabalhar dentro dela: o painel *Files*, à direita, mostra os arquivos do modelo, e o painel *Build* aparece com o botão de gerar o documento.
+
+Abra sempre o trabalho pelo arquivo `.Rproj`. Assim, todos os caminhos de arquivos (como `R/_setup.R`) funcionam sem ajustes, em qualquer computador.
+
+## Pacotes do R e LaTeX {#sec-pacotes}
+
+Com o projeto aberto, abra o arquivo `R/instalar_pacotes.R` no painel *Files* e clique no botão *Source*, no alto do editor. O script:
+
+a) instala os pacotes do R usados pelo modelo: `rmarkdown`, `knitr`, `ggplot2`, `kableExtra`, `scales` e `tinytex`;
+b) instala o TinyTeX, uma distribuição LaTeX pequena, mantida pelo autor do `knitr`;
+c) instala os pacotes LaTeX do formato, incluindo a fonte TeX Gyre Termes, equivalente livre da Times New Roman.
+
+A instalação pode levar de 5 a 20 minutos. No Linux, os pacotes do R são compilados, e é normal ver muitas mensagens no Console. Ao terminar, feche e abra o RStudio de novo.
+
+## Gerar o PDF
+
+Há duas formas, que produzem o mesmo resultado:
+
+a) no RStudio: no painel *Build*, clique em *Render Book*;
+b) no terminal: no RStudio, abra a aba *Terminal* (ao lado do *Console*), que já começa na pasta do projeto, e digite:
+
+```bash
+quarto render
+```
+
+O PDF é salvo na pasta `_output/`. A primeira renderização é mais lenta, porque o LaTeX baixa os pacotes que ainda faltam. Durante a escrita, o comando `quarto preview` atualiza o PDF a cada vez que um arquivo é salvo. O comando é o mesmo no Windows e no Linux.
+
+O projeto usa `freeze: auto`: o código de um capítulo só roda de novo quando o arquivo do capítulo muda. Se você alterar os dados ou um script que o capítulo usa, sem alterar o próprio `.qmd`, apague a pasta `_freeze/` antes de renderizar, para que tudo seja recalculado.
+
+## Estrutura de arquivos
+
+```text
+AbntR/
+├── AbntR.Rproj            abre o projeto no RStudio
+├── _quarto.yml            título, autor, ordem dos capítulos, instituição
+├── _pretextual.yml        dados do trabalho: banca, resumos, siglas
+├── instituicoes/
+│   ├── ppge-ufrgs.yml     dados da instituição (padrão)
+│   └── modelo.yml         ponto de partida para outra instituição
+├── index.qmd              introdução
+├── capitulos/             demais capítulos, referências e apêndices
+├── R/
+│   ├── _setup.R           configuração comum do R
+│   └── instalar_pacotes.R instalação (uma vez)
+├── dados/                 arquivos de dados do trabalho
+├── referencias.bib        referências (exportadas do Zotero)
+├── pretextual/            ficha catalográfica em PDF
+├── figuras/               imagens que não são geradas pelo R
+└── _extensions/abntr/     formato ABNT (aparência do documento)
+```
+
+O texto do trabalho fica nos arquivos `.qmd`. Os elementos pré-textuais (capa, folha de rosto, folha de aprovação, resumos, listas e sumário) são montados automaticamente a partir de `_pretextual.yml` e do arquivo da instituição; não é preciso escrevê-los.
+
+## Primeiros passos no seu trabalho
+
+Para transformar o modelo no seu trabalho:
+
+a) em `_quarto.yml`, troque `title`, `subtitle`, `author` e `date`;
+b) em `_pretextual.yml`, preencha orientador, banca, resumo, *abstract*, palavras-chave e siglas;
+c) escreva a introdução em `index.qmd` e os demais capítulos em `capitulos/`;
+d) para criar um capítulo, crie um arquivo, como `capitulos/02-revisao.qmd`, comece-o com uma linha `# Título do capítulo` e acrescente o nome do arquivo à lista `chapters` do `_quarto.yml`, na posição desejada;
+e) apague os capítulos de exemplo deste guia da lista `chapters` quando não precisar mais deles.
+
+Um arquivo `.qmd` é texto simples, com marcações leves: um parágrafo é separado do outro por uma linha em branco; `*itálico*` vira *itálico*; `# Título` cria um capítulo; e os blocos de código R ficam entre três crases, como mostra o @sec-r-reprodutivel.
+
+## Elementos pré-textuais
+
+Os elementos antes da introdução seguem uma ordem fixa: capa, folha de rosto, ficha catalográfica, errata, folha de aprovação, dedicatória, agradecimentos, epígrafe, resumo, resumo em língua estrangeira, listas e sumário [@abnt14724]. O modelo monta todos a partir do `_pretextual.yml`; os opcionais só aparecem se o campo estiver preenchido. O arquivo traz exemplos comentados de cada um:
+
+a) errata: só é usada quando o trabalho já entregue não pode mais ser alterado. Traz a referência completa do próprio trabalho, seguida das correções [@guiaicbs2025];
+b) agradecimentos: podem incluir pessoas, instituições e agências de fomento. Bolsistas e projetos financiados pela Coordenação de Aperfeiçoamento de Pessoal de Nível Superior (CAPES) devem incluir a frase de reconhecimento com o código de financiamento, que já está no exemplo;
+c) epígrafe: citação seguida da autoria, no fim da folha. Como elemento pré-textual, não precisa seguir a norma de citações; dentro do texto, precisa [@guiaicbs2025];
+d) listas de siglas e de símbolos: a de siglas em ordem alfabética, e a de símbolos na ordem em que eles aparecem no texto.
+
+As folhas pré-textuais são contadas a partir da folha de rosto, mas não numeradas. O número aparece a partir da introdução, em algarismos arábicos, no canto superior direito. A ficha catalográfica não é contada [@guiaicbs2025]. O modelo já faz essa contagem.
+
+## Seus dados
+
+Guarde os arquivos de dados na pasta `dados/` e leia-os no código, sem nunca editá-los à mão. Para um arquivo CSV, por exemplo:
+
+```r
+pib <- read.csv("dados/pib.csv")
+```
+
+O caminho é relativo à pasta do projeto, o que faz o mesmo código funcionar no Windows e no Linux. Use sempre a barra `/` nos caminhos, também no Windows.
+
+## Troca de instituição
+
+Os dados da instituição ficam em um arquivo próprio, separado dos dados do trabalho. Para usar o modelo em outra instituição:
+
+a) copie `instituicoes/modelo.yml` com outro nome, por exemplo `instituicoes/ufsc-tcc.yml`;
+b) preencha universidade, faculdade, programa ou curso, cidade e o texto da natureza do trabalho;
+c) em `_quarto.yml`, troque `instituicoes/ppge-ufrgs.yml` pelo novo arquivo em `metadata-files`.
+
+Os campos `faculdade` e `programa` são opcionais. Um logotipo pode ser incluído no alto da capa com o campo `logo`. Se a biblioteca da instituição exigir outro estilo de referências, basta indicar o arquivo CSL (*Citation Style Language*) no campo `csl`. Detalhes de aparência que não estão nos dados, como o estilo dos títulos de seção, ficam em `_extensions/abntr/abntr.tex`.
+
+O texto padrão da natureza do trabalho vem do arquivo da instituição, mas pode ser substituído pelo campo `natureza` do `_pretextual.yml`, por exemplo em uma tese de doutorado. A ficha catalográfica é gerada pela biblioteca da instituição: salve o PDF em `pretextual/ficha-catalografica.pdf`. Enquanto ele não existir, o documento mostra um espaço reservado com o endereço do sistema de geração da ficha.
+
+## Referências com o Zotero {#sec-zotero}
+
+As referências ficam em `referencias.bib`. A forma mais prática de mantê-lo é com o Zotero (<https://www.zotero.org>), gratuito para Windows e Linux:
+
+a) instale o Zotero e a extensão Better BibTeX (<https://retorque.re/zotero-better-bibtex/>), pelo menu *Ferramentas* > *Complementos* do Zotero;
+b) crie uma coleção para o trabalho e adicione as obras a ela;
+c) clique com o botão direito na coleção, escolha *Exportar coleção...*, o formato *Better BibLaTeX* e marque *Manter atualizado*. Salve o arquivo como `referencias.bib`, na pasta do projeto, substituindo o do modelo;
+d) para citar, use a chave da obra, que aparece no topo do item no Zotero, como em `[@peng2011]` (@sec-citacoes).
+
+Três cuidados evitam erros comuns:
+
+a) preencha o campo "Idioma" dos itens em português com `pt-BR`. Sem ele, o Better BibTeX trata o título como inglês e coloca as iniciais em maiúscula (Medidas de Utilização Da Capacidade);
+b) use o tipo "Página web" para bases de dados e páginas consultadas online, para que o título saia em negrito, como os demais;
+c) confira as referências geradas automaticamente com a NBR 6023 antes da versão final, como recomendam as bibliotecas [@guiaicbs2025].
+
+## Problemas comuns
+
+a) "quarto: comando não encontrado": o Quarto não foi instalado separadamente. Use o botão *Render Book* do RStudio ou instale o Quarto (@sec-instalacao-windows; @sec-instalacao-linux);
+b) "there is no package called...": falta um pacote do R. Rode de novo `R/instalar_pacotes.R`;
+c) "LaTeX Error: File ... not found" ou "font ... not found": falta um pacote LaTeX. Rode de novo `R/instalar_pacotes.R` ou, no Console do R, `tinytex::tlmgr_install("nome-do-pacote")`;
+d) "Citation ... not found" e "??" no PDF: a chave citada não existe no `referencias.bib`, ou o rótulo de uma figura, tabela ou seção está escrito errado;
+e) um número no texto não mudou depois de alterar os dados: apague a pasta `_freeze/` e renderize de novo.

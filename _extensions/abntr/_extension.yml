@@ -1,0 +1,87 @@
+title: AbntR (ABNT para Quarto)
+author: Lucas Augusto Silva Ribeiro
+version: 1.0.0
+quarto-required: ">=1.5.0"
+contributes:
+  formats:
+    pdf:
+      # Classe e motor ---------------------------------------------------
+      documentclass: memoir
+      classoption:
+        - oneside   # versão digital; use twoside para impressão frente e verso
+        - openany
+      pdf-engine: lualatex
+      latex-auto-install: true
+      keep-tex: false
+
+      # Idioma -----------------------------------------------------------
+      lang: pt-BR
+
+      # Página, fonte e espaçamento (NBR 14724:2024, 5.1 a 5.3) -----------
+      papersize: a4
+      fontsize: 12pt
+      mainfont: TeX Gyre Termes      # equivalente livre da Times
+      linestretch: 1.5
+      indent: true                   # recuo de parágrafo (ver abntr.tex)
+      geometry:
+        - top=3cm
+        - left=3cm
+        - bottom=2cm
+        - right=2cm
+        - headheight=0.6cm
+        - headsep=0.4cm             # número da página a ~2 cm da borda superior
+        - footskip=1cm
+
+      # Seções, ilustrações e tabelas -------------------------------------
+      number-sections: true
+      fig-cap-location: top
+      tbl-cap-location: top
+      fig-pos: "H"
+      fig-align: center
+      toc: true
+      toc-title: "Sumário"
+      lof: false
+      lot: false
+      loq: false     # lista de quadros
+
+      # Quadros: tipo de ilustração com bordas fechadas, numeração e
+      # lista próprias. Uso: ::: {#qdr-rotulo} ... ::: e @qdr-rotulo.
+      crossref:
+        custom:
+          - kind: float
+            key: qdr
+            reference-prefix: Quadro
+            latex-env: quadro
+            latex-list-of-file-extension: loq
+            latex-list-of-description: Quadro
+            caption-location: top
+      latex-makeindex: makeindex
+      latex-min-runs: 3          # garante sumário e índice completos
+
+      # Citações e referências (NBR 10520:2023; NBR 6023:2025) ------------
+      # Estilo CSL das Bibliotecas da UFRGS. Outra instituição pode trocar
+      # o estilo com `csl:` no arquivo da instituição.
+      cite-method: citeproc
+      csl: csl/associacao-brasileira-de-normas-tecnicas-ufrgs-initials.csl
+      link-citations: true
+
+      # Hiperlinks (versão digital) ----------------------------------------
+      # Para imprimir em preto, troque as cores por "black".
+      colorlinks: true
+      linkcolor: "NavyBlue"
+      citecolor: "NavyBlue"
+      urlcolor: "NavyBlue"
+      filecolor: "NavyBlue"
+      hyperrefoptions:
+        - linktoc=all
+        - bookmarksnumbered
+        - bookmarksopen
+
+      # Estilo ABNT --------------------------------------------------------
+      include-in-header:
+        - abntr.tex
+      template-partials:
+        - partials/before-body.tex
+        - partials/toc.tex
+      filters:
+        - abntr.lua

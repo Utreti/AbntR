@@ -1,0 +1,29 @@
+# =====================================================================
+# Instituição: PPGE/FCE/UFRGS (padrão do modelo)
+#
+# Para outra instituição, copie instituicoes/modelo.yml, preencha e
+# troque o nome do arquivo em `metadata-files` no _quarto.yml.
+# Campos em texto aceitam Markdown.
+# =====================================================================
+
+instituicao:
+  universidade: "Universidade Federal do Rio Grande do Sul"
+  faculdade: "Faculdade de Ciências Econômicas"
+  programa: "Programa de Pós-Graduação em Economia"
+  local: "Porto Alegre"
+
+  # Texto padrão da natureza do trabalho (folha de rosto e folha de
+  # aprovação). Pode ser substituído por `trabalho.natureza` no
+  # _pretextual.yml, por exemplo para uma tese de doutorado.
+  natureza: >-
+    Dissertação submetida ao Programa de Pós-Graduação em Economia da
+    Faculdade de Ciências Econômicas da UFRGS, como requisito parcial
+    para obtenção do título de Mestre em Economia.
+
+  # Onde gerar a ficha catalográfica (aparece no espaço reservado
+  # enquanto o PDF da ficha não existir).
+  ficha-url: "https://sabi.ufrgs.br/servicos/publicoBC/ficha.php"
+
+  # Logotipo opcional no alto da capa.
+  # logo: "figuras/logo.png"
+  # logo-altura: "2cm"

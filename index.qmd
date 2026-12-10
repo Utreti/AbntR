@@ -1,0 +1,48 @@
+# Introdução {#sec-introducao}
+
+```{r}
+#| label: setup
+#| include: false
+source("R/_setup.R")
+```
+
+Este documento é, ao mesmo tempo, um modelo e um guia. É um modelo porque pode ser copiado e usado como ponto de partida para um trabalho de conclusão de curso (TCC), uma dissertação ou uma tese. É um guia porque o seu próprio texto explica as normas da Associação Brasileira de Normas Técnicas (ABNT) e mostra como aplicá-las com Quarto e R. O PDF que você está lendo foi gerado a partir dos arquivos do modelo: cada exemplo mostra o que se escreve no arquivo `.qmd` e o resultado no documento.
+
+O modelo é um esforço para ajudar estudantes a produzir pesquisa reprodutível em seus trabalhos acadêmicos. Um resultado é reprodutível\index{reprodutibilidade} quando outra pessoa, com os mesmos dados e o mesmo código, chega aos mesmos números. A reprodutibilidade funciona como um padrão mínimo para avaliar afirmações científicas quando a replicação completa e independente de um estudo não é possível [@peng2011]. @buckheit1995 atribuem a Jon Claerbout a ideia de que um artigo de ciência computacional é apenas a divulgação do trabalho: o trabalho propriamente dito é o conjunto completo de dados, programas e instruções que geraram as figuras e tabelas.
+
+Em um trabalho acadêmico, isso significa que nenhum número do texto deve ser copiado à mão de uma saída do R. Quando o texto, as tabelas, os gráficos e as equações são gerados a partir dos dados no momento em que o documento é renderizado, uma correção na base de dados ou uma mudança na especificação do modelo se propaga para todo o trabalho, e o risco de um número desatualizado no texto desaparece. Esse é o princípio da programação literária\index{programacao literaria@programação literária}, em que texto e código são escritos juntos, e que o pacote `knitr` implementa no R [@xie2015].
+
+As normas seguidas são as da ABNT para trabalhos acadêmicos [@abnt14724], citações [@abnt10520], referências [@abnt6023], numeração progressiva das seções [@abnt6024], sumário [@abnt6027] e resumo [@abnt6028]. Quando a norma deixa margem de escolha, o modelo segue o Programa de Pós-Graduação em Economia da Universidade Federal do Rio Grande do Sul (PPGE/UFRGS), que é a configuração padrão, e o guia de normalização das bibliotecas da UFRGS [@guiaicbs2025]. A troca de instituição é feita em um único arquivo, como mostra o @sec-como-usar.
+
+## Normas e versões {#sec-versoes}
+
+As regras deste modelo seguem as edições das normas listadas no @qdr-normas, vigentes em dezembro de 2026. As normas são revisadas de tempos em tempos: antes de usar o modelo, confira com a biblioteca da sua instituição se há edição mais recente de alguma delas.
+
+::: {#qdr-normas}
+
+```{r}
+#| label: quadro-normas
+normas <- data.frame(
+  Norma = c("ABNT NBR 14724:2024", "ABNT NBR 10520:2023", "ABNT NBR 6023:2025",
+            "ABNT NBR 6024:2012", "ABNT NBR 6027:2012", "ABNT NBR 6028:2021",
+            "ABNT NBR 6034:2004", "IBGE (1993)"),
+  Assunto = c("Trabalhos acadêmicos: apresentação",
+              "Citações em documentos: apresentação",
+              "Referências: elaboração",
+              "Numeração progressiva das seções de um documento",
+              "Sumário: apresentação",
+              "Resumo, resenha e recensão: apresentação",
+              "Índice: apresentação",
+              "Normas de apresentação tabular, 3. ed.")
+)
+quadro(normas, larguras = c("4.5cm", "9.5cm"))
+```
+
+[Elaborado pelo autor.]{.fonte}
+
+Normas seguidas pelo modelo
+:::
+
+O modelo foi escrito e testado em dezembro de 2026, no Linux, com R 4.6.2, Quarto 1.8.27 e a distribuição LaTeX TinyTeX (TeX Live 2026), com o motor LuaLaTeX. Versões mais recentes devem funcionar, mas, se algo deixar de funcionar, essas são as versões de referência. A versão usada para gerar esta cópia do documento, as dependências do LaTeX e os pacotes do R estão no @sec-apendice-sessao.
+
+O documento está organizado em seis capítulos, incluindo esta introdução. O @sec-como-usar apresenta a estrutura de arquivos e explica como renderizar o trabalho e trocar a instituição. O @sec-citacoes trata das citações diretas, indiretas e de citação de citação. O @sec-elementos reúne as regras de seções, listas, destaques, siglas, equações, ilustrações e tabelas. O @sec-r-reprodutivel mostra, com o conjunto de dados `cars`, como gerar números, tabelas, gráficos e equações a partir dos dados. O @sec-consideracoes encerra o documento.

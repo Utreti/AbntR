@@ -1,0 +1,248 @@
+# Elementos do texto {#sec-elementos}
+
+```{r}
+#| label: setup
+#| include: false
+source("R/_setup.R")
+```
+
+Este capítulo reúne as regras de apresentação que mais aparecem na escrita: seções, listas, destaques, siglas, equações, ilustrações e tabelas.
+
+## Seções
+
+As seções são numeradas progressivamente, com algarismos arábicos, até a seção quinária [@abnt6024]. O título vem depois do indicativo numérico, separado por um espaço, sem ponto final. Cada nível tem uma grafia própria, que se repete igual no sumário. No modelo padrão, a seção primária (capítulo) é escrita em negrito e caixa alta e começa em página nova; a secundária, em caixa alta; a terciária, em negrito; a quaternária, sem destaque; e a quinária, em itálico. No Quarto, o nível é dado pelo número de sinais `#`:
+
+```markdown
+# Seção primária
+## Seção secundária
+### Seção terciária
+#### Seção quaternária
+##### Seção quinária
+```
+
+As três seções a seguir mostram os níveis terciário, quaternário e quinário.
+
+### Seção terciária
+
+Texto da seção terciária.
+
+#### Seção quaternária
+
+Texto da seção quaternária.
+
+##### Seção quinária
+
+Texto da seção quinária.
+
+As seções sem indicativo numérico, como resumo, listas, sumário e referências, têm o título centralizado. No Quarto, recebem a marca `{.unnumbered}` depois do título, como no arquivo `capitulos/referencias.qmd`.
+
+Para fazer referência a uma seção, dê a ela um rótulo começando por `sec-` e use o rótulo no texto. O número é preenchido automaticamente e continua certo se a ordem dos capítulos mudar:
+
+```markdown
+## Ilustrações e tabelas {#sec-ilustracoes}
+
+As regras estão na Seção [-@sec-ilustracoes].
+```
+
+No documento: As regras estão na Seção [-@sec-ilustracoes].
+
+## Alíneas
+
+Quando um trecho do texto se divide em itens, usam-se alíneas\index{alineas@alíneas} [@abnt6024]:
+
+a) o texto que antecede as alíneas termina em dois-pontos;
+b) as alíneas são ordenadas por letras minúsculas seguidas de parêntese;
+c) cada alínea começa com letra minúscula e termina em ponto e vírgula, e a última, em ponto final;
+d) as subalíneas começam por hífen:
+    - também com letra minúscula;
+    - e terminam em ponto e vírgula.
+
+No Quarto, as alíneas são escritas assim, com as subalíneas recuadas em quatro espaços:
+
+```markdown
+a) o texto que antecede as alíneas termina em dois-pontos;
+b) as alíneas são ordenadas por letras minúsculas;
+c) cada alínea começa com letra minúscula;
+d) as subalíneas começam por hífen:
+    - também com letra minúscula;
+    - e terminam em ponto e vírgula.
+```
+
+## Negrito, itálico e outros destaques
+
+No corpo do texto, o modelo segue estas regras:
+
+a) o negrito fica reservado aos títulos das seções e da capa e ao título das obras nas referências. O texto corrido não leva negrito, nem mesmo em rótulos no início de parágrafo;
+b) palavras e expressões em língua estrangeira vão em itálico, como *et al.*, *apud*, *donor pool* e *overfitting*. Nomes próprios e siglas não vão em itálico;
+c) o itálico também serve para destacar uma palavra no texto, com moderação;
+d) nomes de arquivos, funções e pacotes, como `knitr`, vão em fonte monoespaçada, entre crases.
+
+```markdown
+O risco de *overfitting* ... o pacote `knitr` ...
+```
+
+## Siglas
+
+Na primeira vez em que aparece no texto, a sigla vem depois do nome completo, entre parênteses: Associação Brasileira de Normas Técnicas (ABNT). Daí em diante, basta a sigla [@abnt14724]. A lista de abreviaturas e siglas, antes do sumário, é preenchida no campo `siglas` do `_pretextual.yml`, em ordem alfabética. A lista de símbolos funciona da mesma forma, no campo `simbolos`, mas segue a ordem em que os símbolos aparecem no texto, e não a ordem alfabética [@guiaicbs2025].
+
+## Equações
+
+As equações ficam destacadas do texto, centralizadas e, quando necessário, numeradas com algarismos arábicos entre parênteses, alinhados à direita [@abnt14724]. No Quarto, a equação é escrita entre `$$`, e o rótulo `{#eq-...}` a numera:
+
+```markdown
+$$
+y_i = \beta_0 + \beta_1 x_i + \varepsilon_i
+$$ {#eq-regressao}
+
+Na @eq-regressao, $\beta_1$ é a inclinação da reta.
+```
+
+No documento:
+
+$$
+y_i = \beta_0 + \beta_1 x_i + \varepsilon_i
+$$ {#eq-regressao}
+
+Na @eq-regressao, $\beta_1$ é a inclinação da reta. Fórmulas curtas dentro da frase, como $R^2$, vão entre um único par de `$`. O @sec-r-reprodutivel mostra como preencher uma equação com os coeficientes estimados pelo R.
+
+## Ilustrações e tabelas {#sec-ilustracoes}
+
+Ilustrações (figuras, gráficos, quadros, mapas) e tabelas seguem as mesmas regras [@abnt14724]:
+
+a) a identificação fica acima: a palavra designativa, o número em algarismos arábicos, um travessão e o título, como em "Figura 1 – Título";
+b) a fonte fica abaixo, mesmo quando o material foi elaborado pelo próprio autor;
+c) legenda e fonte vão em fonte menor que a do texto;
+d) a ilustração ou tabela é citada no texto antes de aparecer e fica o mais perto possível do trecho que a cita.
+
+As tabelas apresentam dados numéricos e não têm traços verticais nem bordas laterais. Os quadros, em geral com conteúdo textual, têm bordas fechadas.
+
+No Quarto, a ilustração ou tabela fica dentro de um bloco com o rótulo (`fig-` ou `tbl-`). A fonte é escrita com a marca `{.fonte}`, e o título vai na última linha do bloco:
+
+````markdown
+::: {#fig-dispersao}
+```{{r}}
+# código que gera o gráfico
+```
+
+[Elaborado pelo autor com dados de @ezekiel1930.]{.fonte}
+
+Distância de frenagem e velocidade
+:::
+
+A @fig-dispersao mostra ...
+````
+
+A numeração é automática, e a remissão `@fig-dispersao` vira "Figura 1" no texto. O @sec-r-reprodutivel traz exemplos completos de tabela e gráfico.
+
+### Material de outros autores
+
+Quando a figura ou a tabela foi reproduzida de outra obra, a fonte indica o autor, o ano e a página, e a obra entra na lista de referências [@guiaicbs2025]. Se o material foi modificado, usa-se "Adaptado de". Com a chave da obra, a fonte é escrita assim:
+
+```markdown
+[@chave [p. 3].]{.fonte}                  → Fonte: Autor (2014, p. 3).
+[Adaptado de @chave [p. 3].]{.fonte}      → Fonte: Adaptado de Autor (2014, p. 3).
+[Elaborado pelo autor com dados de @sidra.]{.fonte}
+```
+
+O último formato é o mais comum em economia e nas ciências sociais: a tabela ou o gráfico é do autor, mas os dados vêm de uma base oficial, como o Sistema IBGE de Recuperação Automática [@sidra].
+
+### Notas
+
+Informações necessárias para ler a ilustração ou a tabela, como unidades, deflatores, períodos ou o significado de um símbolo, vão em uma nota, abaixo da fonte. A nota é escrita com a marca `{.nota}`:
+
+```markdown
+[Elaborado pelo autor com dados de @sidra.]{.fonte}
+[Valores em reais de 2020, deflacionados pelo IPCA.]{.nota}
+```
+
+A @tbl-descritivas, no @sec-r-reprodutivel, traz um exemplo de nota.
+
+### Tabelas
+
+As tabelas seguem as Normas de Apresentação Tabular do Instituto Brasileiro de Geografia e Estatística [@ibge1993]:
+
+a) o título fica acima, e a fonte e as notas, abaixo;
+b) a tabela tem cabeçalho e corpo, separados por um traço horizontal, e é fechada por traços horizontais em cima e embaixo;
+c) não há traços verticais separando as colunas nem fechando as laterais.
+
+Em textos em português, os números usam vírgula decimal. Manter o mesmo número de casas decimais em toda a coluna facilita a comparação.
+
+As tabelas geradas pelo R com `knitr::kable(..., booktabs = TRUE)` já seguem essas regras, como mostra o @sec-r-reprodutivel.
+
+### Quadros
+
+O quadro\index{quadro} apresenta informações em geral textuais, organizadas em linhas e colunas, e tem as laterais fechadas. É uma ilustração com numeração e lista próprias [@guiaicbs2025]. No modelo, o quadro fica em um bloco com o rótulo `qdr-`, e a função `quadro()`, definida em `R/_setup.R`, desenha as bordas a partir de um quadro de dados e das larguras das colunas. O @qdr-citacoes, por exemplo, foi gerado assim:
+
+````markdown
+::: {#qdr-citacoes}
+```{{r}}
+tipos <- data.frame(
+  Tipo = c("Direta curta", "Direta longa", "Indireta", "Citação de citação"),
+  Uso  = c("Até três linhas, entre aspas, com a página",
+           "Mais de três linhas, com recuo de 4 cm e fonte menor",
+           "Texto próprio baseado na obra; página opcional",
+           "Original não consultado; usa apud")
+)
+quadro(tipos, larguras = c("4cm", "10cm"))
+```
+
+[Elaborado pelo autor com base em @guiaicbs2025.]{.fonte}
+
+Tipos de citação
+:::
+````
+
+No documento:
+
+::: {#qdr-citacoes}
+
+```{r}
+#| label: quadro-citacoes
+tipos <- data.frame(
+  Tipo = c("Direta curta", "Direta longa", "Indireta", "Citação de citação"),
+  Uso  = c("Até três linhas, entre aspas, com a página",
+           "Mais de três linhas, com recuo de 4 cm e fonte menor",
+           "Texto próprio baseado na obra; página opcional",
+           "Original não consultado; usa apud")
+)
+quadro(tipos, larguras = c("4cm", "10cm"))
+```
+
+[Elaborado pelo autor com base em @guiaicbs2025.]{.fonte}
+
+Tipos de citação
+:::
+
+Os quadros aparecem na lista de quadros, antes do sumário, ativada com `loq: true` no `_quarto.yml`.
+
+## Elementos pós-textuais
+
+Depois do texto vêm, nesta ordem, as referências, o glossário, os apêndices, os anexos e o índice [@abnt14724]. Só as referências são obrigatórias.
+
+### Glossário
+
+O glossário lista, em ordem alfabética, termos técnicos ou de sentido pouco conhecido, com as suas definições [@guiaicbs2025]. No modelo, fica em `capitulos/glossario.qmd`, escrito como uma lista de definições:
+
+```markdown
+# Glossário {.unnumbered}
+
+Renderizar
+:   Executar o código e montar o documento final.
+```
+
+Para não incluir o glossário, retire o arquivo da lista `chapters` do `_quarto.yml`.
+
+### Apêndices e anexos
+
+Apêndice é um texto ou documento elaborado pelo próprio autor, e anexo é um documento de outra autoria, incluídos para complementar o trabalho [@abnt14724]. São identificados por letras maiúsculas consecutivas e pelo título, como em "APÊNDICE A – TÍTULO". No modelo, os apêndices são listados em `appendices` no `_quarto.yml`. Para incluir anexos, acrescente, no fim da mesma lista, um arquivo que comece com o comando `\anexos` em um bloco LaTeX, seguido dos anexos.
+
+### Índice
+
+O índice\index{indice@índice} é uma lista de termos que remete às páginas em que eles aparecem no trabalho [@abnt6034]. Não deve ser confundido com o sumário, que lista as seções. É opcional e fica no fim do trabalho. Para incluir um termo, escreva `\index{termo}` logo depois dele no texto. Termos com acento precisam de uma forma sem acento para a ordenação, antes do sinal `@`:
+
+```markdown
+A reprodutibilidade\index{reprodutibilidade} é ...
+O índice\index{indice@índice} lista ...
+```
+
+O índice é incluído pela linha `include-after-body: capitulos/indice.tex` do `_quarto.yml`; para retirá-lo, apague essa linha.

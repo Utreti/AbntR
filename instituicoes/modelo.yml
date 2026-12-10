@@ -1,0 +1,35 @@
+# =====================================================================
+# Modelo para outra instituição
+#
+# 1. Copie este arquivo com um nome próprio (ex.: instituicoes/ufsc-tcc.yml).
+# 2. Preencha os campos.
+# 3. No _quarto.yml, troque instituicoes/ppge-ufrgs.yml pelo novo arquivo.
+#
+# Apague as linhas que não se aplicam: faculdade e programa são
+# opcionais (um TCC, por exemplo, pode usar só universidade e curso).
+# =====================================================================
+
+instituicao:
+  universidade: "Nome da Universidade"
+  faculdade: "Nome da Faculdade, Centro ou Instituto"
+  programa: "Nome do Programa ou do Curso"
+  local: "Cidade"
+
+  # Exemplos de natureza do trabalho:
+  #   TCC:   Trabalho de conclusão de curso apresentado ao Curso de
+  #          Graduação em X da Universidade Y, como requisito parcial
+  #          para obtenção do título de Bacharel em X.
+  #   Tese:  Tese apresentada ao Programa de Pós-Graduação em X da
+  #          Universidade Y, como requisito parcial para obtenção do
+  #          título de Doutor em X.
+  natureza: >-
+    Trabalho apresentado ao Curso de X da Universidade Y, como requisito
+    parcial para obtenção do título de Z.
+
+  # ficha-url: "endereço do sistema de ficha catalográfica da biblioteca"
+  # logo: "figuras/logo.png"
+  # logo-altura: "2cm"
+
+# Se a biblioteca da instituição exigir outro estilo de referências,
+# indique o arquivo CSL aqui (caminho relativo à raiz do projeto):
+# csl: "estilos/outra-instituicao.csl"

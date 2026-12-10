@@ -1,0 +1,134 @@
+# =====================================================================
+# Elementos pré-textuais do trabalho (lidos pela extensão abntr)
+#
+# Campos em texto aceitam Markdown (itálico, citações @chave etc.).
+# Campos opcionais: basta apagar ou comentar a linha.
+# Os dados da instituição ficam no arquivo de instituicoes/.
+# =====================================================================
+
+trabalho:
+  ano: "2026"
+
+  # Para substituir o texto padrão da instituição (ex.: tese):
+  # natureza: >-
+  #   Tese apresentada ao Programa de Pós-Graduação em ...
+
+  orientador: "Prof. Dr. Nome Completo do Orientador"
+  # orientadora: "Profa. Dra. Nome Completo"   # use no lugar de orientador
+  # coorientador: "Prof. Dr. Nome Completo"
+  # coorientadora: "Profa. Dra. Nome Completo"
+
+  # Ficha catalográfica: gere com a biblioteca e salve o PDF neste
+  # caminho. Enquanto não existir, aparece um espaço reservado.
+  # Use ficha-pagina-inteira: true se o PDF ocupar a página toda.
+  ficha-catalografica: "pretextual/ficha-catalografica.pdf"
+  ficha-pagina-inteira: false
+
+  # Folha de aprovação. Sem data-aprovacao, imprime
+  # "Aprovada em: <local>, ___ de ______ de <ano>."
+  # data-aprovacao: "Porto Alegre, 15 de março de 2027."
+  banca:
+    - nome: "Prof. Dr. Nome Completo do Orientador"
+      papel: "Orientador"
+      instituicao: "UFRGS"
+    - nome: "Prof. Dr. Nome Completo, sem abreviações"
+      instituicao: "Sigla da instituição"
+    - nome: "Profa. Dra. Nome Completo, sem abreviações"
+      instituicao: "Sigla da instituição"
+
+  # Errata: só quando o trabalho já entregue não pode mais ser alterado.
+  # Traz a referência completa do próprio trabalho e as correções.
+  # errata: |
+  #   SOBRENOME, Nome. **Título do trabalho**: subtítulo. 2026. Dissertação
+  #   (Mestrado em Economia) -- Faculdade de Ciências Econômicas,
+  #   Universidade Federal do Rio Grande do Sul, Porto Alegre, 2026.
+  #
+  #   Folha 12, linha 5: onde se lê "1964", leia-se "1965".
+
+  # dedicatoria: "A ..."
+
+  # Agradecimentos. Bolsistas e projetos financiados pela CAPES devem
+  # incluir a frase exigida pela Portaria CAPES nº 206/2018:
+  # agradecimentos: |
+  #   Texto dos agradecimentos.
+  #
+  #   O presente trabalho foi realizado com apoio da Coordenação de
+  #   Aperfeiçoamento de Pessoal de Nível Superior -- Brasil (CAPES) --
+  #   Código de Financiamento 001.
+
+  # Epígrafe: citação seguida da autoria. Como elemento pré-textual,
+  # não precisa seguir a NBR 10520; dentro do texto, precisa.
+  # epigrafe: "Texto da epígrafe."
+  # epigrafe-fonte: "(Sobrenome, ano, p. x)"
+
+  # Resumo: parágrafo único, verbo na terceira pessoa, de 150 a 500
+  # palavras (NBR 6028:2021). Palavras-chave com inicial minúscula,
+  # exceto nomes próprios; o modelo as separa por ponto e vírgula.
+  resumo: >-
+    Este documento é, ao mesmo tempo, um modelo e um guia para trabalhos
+    acadêmicos escritos com Quarto e R segundo as normas da Associação
+    Brasileira de Normas Técnicas. Apresenta a estrutura de arquivos do
+    modelo, mostra como trocar os dados da instituição e explica, com
+    exemplos que podem ser copiados, as regras de citação direta,
+    indireta e de citação de citação, a formatação de ilustrações,
+    tabelas, equações e listas, e a lista de referências. A parte
+    prática usa o conjunto de dados `cars`, distribuído com o R, para
+    mostrar como gráficos, tabelas, equações e números do próprio texto
+    passam a ser gerados a partir dos dados, de modo que qualquer mudança
+    na análise se propague para o documento sem retrabalho manual. O
+    objetivo é ajudar estudantes a produzir trabalhos de conclusão de
+    curso, dissertações e teses reprodutíveis.
+  palavras-chave:
+    - "pesquisa reprodutível"
+    - "normalização"
+    - "ABNT"
+    - "Quarto"
+    - "R"
+
+  resumo-estrangeiro-titulo: "Abstract"
+  resumo-estrangeiro-babel: "english"
+  resumo-estrangeiro: >-
+    This document is both a template and a guide for academic works
+    written with Quarto and R according to the standards of the Brazilian
+    Association of Technical Standards (ABNT). It presents the template's
+    file structure, shows how to change the institution's data and
+    explains, with examples that can be copied, the rules for direct,
+    indirect and secondary citations, the formatting of figures, tables,
+    equations and lists, and the reference list. The practical part uses
+    the `cars` dataset, shipped with R, to show how graphs, tables,
+    equations and the numbers in the text itself are generated from the
+    data, so that any change in the analysis propagates to the document
+    without manual rework. The aim is to help students produce
+    reproducible undergraduate theses, master's dissertations and
+    doctoral theses.
+  palavras-chave-estrangeiro-rotulo: "Keywords"
+  palavras-chave-estrangeiro:
+    - "reproducible research"
+    - "standardization"
+    - "ABNT"
+    - "Quarto"
+    - "R"
+
+  # Lista de abreviaturas e siglas (ordem alfabética)
+  siglas:
+    - sigla: "ABNT"
+      descricao: "Associação Brasileira de Normas Técnicas"
+    - sigla: "CSL"
+      descricao: "*Citation Style Language*"
+    - sigla: "MQO"
+      descricao: "Mínimos quadrados ordinários"
+    - sigla: "NBR"
+      descricao: "Norma Brasileira"
+    - sigla: "PDF"
+      descricao: "*Portable Document Format*"
+    - sigla: "TCC"
+      descricao: "Trabalho de conclusão de curso"
+
+  # Lista de símbolos: na ordem em que aparecem no texto.
+  simbolos:
+    - simbolo: "$\\beta_0$"
+      descricao: "Intercepto do modelo de regressão"
+    - simbolo: "$\\beta_1$"
+      descricao: "Inclinação do modelo de regressão"
+    - simbolo: "$R^2$"
+      descricao: "Coeficiente de determinação"

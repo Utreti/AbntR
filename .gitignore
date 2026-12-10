@@ -1,0 +1,17 @@
+_output/
+_freeze/
+.quarto/
+.Rproj.user/
+.Rhistory
+*.log
+*.aux
+*.tex
+!_extensions/**/*.tex
+!capitulos/*.tex
+*.loq
+*.idx
+*.ind
+*.ilg
+
+/.quarto/
+**/*.quarto_ipynb

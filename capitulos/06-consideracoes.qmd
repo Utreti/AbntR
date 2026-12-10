@@ -1,0 +1,9 @@
+# Considerações finais {#sec-consideracoes}
+
+Este modelo reúne, em um único projeto, as regras da ABNT para trabalhos acadêmicos e as ferramentas para escrever com elas de forma reprodutível. A formatação fica a cargo do formato `abntr`: capa, folha de rosto, resumos, listas, sumário, títulos, citações e referências seguem as normas sem que o autor precise ajustá-los à mão. O conteúdo fica nos arquivos `.qmd`, em texto simples, ao lado do código que produz os resultados.
+
+A principal recomendação é a do @sec-r-reprodutivel: nenhum número do trabalho deve ser digitado à mão. Quando as tabelas, os gráficos, as equações e os números do texto vêm diretamente dos dados, o trabalho pode ser conferido por qualquer pessoa que tenha os arquivos, e uma correção de última hora, inclusive depois da defesa, deixa de ser um risco.
+
+Para começar o seu trabalho, troque os dados do `_quarto.yml` e do `_pretextual.yml`, escolha o arquivo da sua instituição e substitua os capítulos de exemplo pelos seus, mantendo este guia à mão para consulta.
+
+O código deste modelo foi construído com inspiração no projeto abnt, de Daniel Vartanian, um formato Quarto para teses e dissertações segundo a ABNT, disponível em <https://github.com/danielvartan/abnt>. Fica registrado o agradecimento pela iniciativa e por tê-la disponibilizado como software livre.

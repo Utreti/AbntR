@@ -1,0 +1,298 @@
+# Análise reprodutível com R {#sec-r-reprodutivel}
+
+```{r}
+#| label: setup
+#| include: false
+source("R/_setup.R")
+```
+
+Este capítulo mostra, com um exemplo completo, como escrever um trabalho em que nenhum número é copiado à mão. Os cálculos ficam em blocos de código R, e o texto usa os resultados. Se os dados mudarem, basta renderizar de novo: o texto, a tabela, o gráfico e a equação se atualizam juntos.
+
+## Blocos de código e código no texto
+
+Há duas formas de usar o R em um arquivo `.qmd`:
+
+a) o bloco de código\index{bloco de codigo@bloco de código} (*chunk*), entre três crases, onde se carregam os dados, se fazem os cálculos e se guardam os resultados em objetos com nomes claros;
+b) o código no texto, `r knitr::inline_expr("objeto")`, que escreve o valor de um objeto no meio da frase.
+
+As opções do bloco ficam nas primeiras linhas, começadas por `#|`. As mais usadas são `label` (o nome do bloco), `echo` (mostrar ou não o código no PDF; o modelo esconde por padrão) e `include: false` (rodar o código sem mostrar nada). Todo capítulo com código começa com o bloco de configuração, que carrega os pacotes e define a vírgula decimal:
+
+```{r}
+#| label: setup-exemplo
+#| echo: fenced
+#| eval: false
+source("R/_setup.R")
+```
+
+## Os dados
+
+O exemplo usa o conjunto de dados `cars`, que vem com o R. Ele traz a velocidade e a distância de frenagem de carros registradas na década de 1920 [@ezekiel1930], em milhas por hora e pés. O bloco a seguir converte as unidades para quilômetros por hora e metros e guarda, em objetos, os números que o texto vai usar. Este bloco aparece no PDF porque recebeu a opção `echo: fenced`; em um trabalho, ele ficaria escondido.
+
+```{r}
+#| label: dados
+#| echo: fenced
+carros <- data.frame(
+  velocidade = cars$speed * 1.609,   # milhas por hora -> km/h
+  distancia  = cars$dist * 0.3048    # pés -> metros
+)
+
+n_carros   <- nrow(carros)
+vel_media  <- mean(carros$velocidade)
+vel_minima <- min(carros$velocidade)
+vel_maxima <- max(carros$velocidade)
+dist_media <- mean(carros$distancia)
+```
+
+Com os objetos criados, o texto é escrito normalmente, e cada número é trocado pelo nome do objeto:
+
+```markdown
+A base tem `r knitr::inline_expr("n_carros")` carros, com velocidades entre `r knitr::inline_expr("vel_minima")` e
+`r knitr::inline_expr("vel_maxima")` km/h e média de `r knitr::inline_expr("vel_media")` km/h. A distância média de
+frenagem é de `r knitr::inline_expr("dist_media")` metros.
+```
+
+No documento: A base tem `r n_carros` carros, com velocidades entre `r vel_minima` e `r vel_maxima` km/h e média de `r vel_media` km/h. A distância média de frenagem é de `r dist_media` metros.
+
+Os números saem com vírgula decimal e duas casas, porque o arquivo `R/_setup.R` define esse formato para todo número escrito no texto. Para outro número de casas, use a função `num()`: `r knitr::inline_expr("num(vel_media, 1)")` produz `r num(vel_media, 1)`. Para porcentagens, use `pct()`, como na @sec-modelo.
+
+## O que evitar
+
+Uma forma comum, mas pouco recomendada, é montar o parágrafo inteiro dentro de um bloco de código, colando texto e números:
+
+```{r}
+#| label: evitar
+#| echo: true
+#| eval: false
+cat(paste0("A base tem ", nrow(cars), " carros, com velocidade média de ",
+           round(mean(cars$speed * 1.609), 2), " km/h."))
+```
+
+O resultado no PDF é o mesmo, mas o texto fica escondido dentro do código: é difícil de ler, de revisar e de corrigir, o corretor ortográfico não o encontra, e a formatação dos números precisa ser feita à mão a cada vez. A regra é simples: o bloco de código calcula e guarda os resultados em objetos; o texto é escrito como texto, com os objetos no lugar dos números.
+
+## Tabela
+
+A @tbl-descritivas resume as duas variáveis. Primeiro, um bloco monta o conteúdo da tabela em um quadro de dados:
+
+```{r}
+#| label: descritivas
+#| echo: fenced
+descritivas <- data.frame(
+  Variável = c("Velocidade (km/h)", "Distância (m)"),
+  Mínimo   = c(min(carros$velocidade), min(carros$distancia)),
+  Média    = c(mean(carros$velocidade), mean(carros$distancia)),
+  Mediana  = c(median(carros$velocidade), median(carros$distancia)),
+  Máximo   = c(max(carros$velocidade), max(carros$distancia))
+)
+```
+
+Depois, a tabela é impressa pela função `kable()` dentro de um bloco `::: {#tbl-descritivas}`, que numera a tabela e permite citá-la com `@tbl-descritivas`. A linha com `{.fonte}` gera a fonte, e a última linha do bloco é o título. Como em qualquer tabela, a identificação fica acima e a fonte abaixo (@sec-ilustracoes):
+
+````markdown
+::: {#tbl-descritivas}
+```{{r}}
+knitr::kable(descritivas, digits = 1, booktabs = TRUE)
+```
+
+[Elaborado pelo autor com dados de @ezekiel1930.]{.fonte}
+[Velocidades e distâncias convertidas de milhas por hora e pés.]{.nota}
+
+Estatísticas descritivas da velocidade e da distância de frenagem
+:::
+````
+
+No documento:
+
+::: {#tbl-descritivas}
+
+```{r}
+#| label: tab-descritivas
+knitr::kable(descritivas, digits = 1, booktabs = TRUE)
+```
+
+[Elaborado pelo autor com dados de @ezekiel1930.]{.fonte}
+[Velocidades e distâncias convertidas de milhas por hora e pés.]{.nota}
+
+Estatísticas descritivas da velocidade e da distância de frenagem
+:::
+
+## Gráfico
+
+A @fig-dispersao mostra a relação entre as duas variáveis, com a reta de regressão estimada na @sec-modelo. O gráfico é feito com o pacote `ggplot2` [@wickham2016] e guardado no objeto `grafico`:
+
+```{r}
+#| label: grafico
+#| echo: fenced
+grafico <- ggplot(carros, aes(x = velocidade, y = distancia)) +
+  geom_point() +
+  geom_smooth(method = "lm", se = FALSE, colour = "black", linewidth = 0.5) +
+  labs(x = "Velocidade (km/h)", y = "Distância de frenagem (m)")
+```
+
+Em seguida, o objeto é impresso dentro de um bloco `::: {#fig-dispersao}`, da mesma forma que a tabela, e a figura recebe número, título e fonte:
+
+::: {#fig-dispersao}
+
+```{r}
+#| label: mostra-grafico
+#| fig-height: 3.2
+grafico
+```
+
+[Elaborado pelo autor com dados de @ezekiel1930.]{.fonte}
+
+Distância de frenagem e velocidade
+:::
+
+## Modelo e equação {#sec-modelo}
+
+O bloco a seguir estima, por mínimos quadrados ordinários (MQO), o modelo da @eq-regressao, com a distância como variável dependente e a velocidade como explicativa, e guarda os resultados que o texto vai usar:
+
+```{r}
+#| label: modelo
+#| echo: fenced
+modelo <- lm(distancia ~ velocidade, data = carros)
+
+b0      <- coef(modelo)[["(Intercept)"]]
+b1      <- coef(modelo)[["velocidade"]]
+r2      <- summary(modelo)$r.squared
+p_valor <- summary(modelo)$coefficients["velocidade", "Pr(>|t|)"]
+```
+
+A equação estimada é escrita com os objetos no lugar dos coeficientes. Assim, ela nunca fica diferente do modelo:
+
+```markdown
+$$
+\widehat{\text{distância}}_i = `r knitr::inline_expr("b0")` + `r knitr::inline_expr("b1")`\,\text{velocidade}_i
+$$ {#eq-estimada}
+```
+
+No documento:
+
+$$
+\widehat{\text{distância}}_i = `r b0` + `r b1`\,\text{velocidade}_i
+$$ {#eq-estimada}
+
+A interpretação também usa os objetos. Até a conclusão do teste pode acompanhar o resultado, com uma condição simples no próprio texto:
+
+```markdown
+Cada km/h a mais de velocidade aumenta a distância de frenagem estimada
+em `r knitr::inline_expr("b1")` metros. A velocidade explica `r knitr::inline_expr("pct(r2)")` da variação da distância, e
+o efeito `r knitr::inline_expr('if (p_valor < 0.05) "é" else "não é"')` estatisticamente
+significativo ao nível de 5%.
+```
+
+No documento: Cada km/h a mais de velocidade aumenta a distância de frenagem estimada em `r b1` metros. A velocidade explica `r pct(r2)` da variação da distância, e o efeito `r if (p_valor < 0.05) "é" else "não é"` estatisticamente significativo ao nível de 5%.
+
+## Tabela de regressão
+
+Em economia, é comum apresentar vários modelos lado a lado, com os erros padrão entre parênteses abaixo dos coeficientes. O pacote `modelsummary`\index{modelsummary@\texttt{modelsummary}} calcula o conteúdo dessa tabela a partir dos modelos estimados. O bloco a seguir estima um segundo modelo, com um termo quadrático, e guarda o conteúdo da tabela no objeto `tabela_reg`, que depois é impresso com `kable()`, como as demais tabelas:
+
+```{r}
+#| label: regressoes
+#| echo: fenced
+modelo2 <- lm(distancia ~ velocidade + I(velocidade^2), data = carros)
+p_quadratico <- summary(modelo2)$coefficients["I(velocidade^2)", "Pr(>|t|)"]
+
+tabela_reg <- modelsummary::modelsummary(
+  list("(1)" = modelo, "(2)" = modelo2),
+  output = "data.frame",            # conteúdo da tabela
+  fmt = function(x) num(x, 3),      # vírgula decimal
+  stars = c("*" = 0.1, "**" = 0.05, "***" = 0.01),
+  coef_rename = c("(Intercept)" = "Intercepto", "velocidade" = "Velocidade",
+                  "I(velocidade^2)" = "Velocidade²"),
+  gof_map = list(
+    list(raw = "nobs", clean = "Observações", fmt = 0),
+    list(raw = "r.squared", clean = "R²", fmt = function(x) num(x, 3))
+  )
+)
+# linhas dos erros padrão ficam sem rótulo
+tabela_reg$term[tabela_reg$statistic == "std.error"] <- ""
+tabela_reg <- tabela_reg[, c("term", "(1)", "(2)")]
+```
+
+O resultado está na @tbl-regressoes. No modelo (2), o termo quadrático `r if (p_quadratico < 0.05) "é" else "não é"` estatisticamente significativo ao nível de 5%, frase que, como as anteriores, acompanha o resultado.
+
+::: {#tbl-regressoes}
+
+```{r}
+#| label: tab-regressoes
+knitr::kable(tabela_reg, col.names = c("", "(1)", "(2)"), align = "lrr",
+             row.names = FALSE, booktabs = TRUE)
+```
+
+[Elaborado pelo autor com dados de @ezekiel1930.]{.fonte}
+[Erros padrão entre parênteses. \*\*\* p < 0,01; \*\* p < 0,05; \* p < 0,1. Variável dependente: distância de frenagem (m).]{.nota}
+
+Estimativas por MQO da distância de frenagem
+:::
+
+## Dados oficiais baixados pelo código
+
+Dados do Instituto Brasileiro de Geografia e Estatística (IBGE), do Ipeadata e do Banco Mundial podem ser baixados pelo próprio R, com os pacotes `sidrar`, `ipeadatar` e `WDI`. Assim, a coleta também fica registrada e pode ser repetida. Como os dados oficiais são revisados com frequência, o modelo os baixa em um script separado, `R/baixa_dados.R`, que salva o resultado na pasta `dados/` com a data do acesso. Esse script é rodado uma vez, e de novo só quando se quer atualizar os dados:
+
+```{r}
+#| label: script-download
+#| echo: true
+#| eval: false
+pib <- WDI::WDI(country = "BR", indicator = "NY.GDP.MKTP.KD.ZG",
+                start = 1961, end = 2023)
+attr(pib, "data_acesso") <- Sys.Date()
+saveRDS(pib, "dados/pib_brasil_wdi.rds")
+```
+
+O capítulo só lê o arquivo salvo. Assim, o PDF não depende da internet para ser gerado, e os números não mudam sem que você decida atualizar os dados:
+
+```{r}
+#| label: pib
+#| echo: fenced
+arquivo_pib <- "dados/pib_brasil_wdi.rds"
+if (!file.exists(arquivo_pib)) {
+  stop("Arquivo ", arquivo_pib, " não encontrado. Rode antes o script R/baixa_dados.R.")
+}
+pib <- readRDS(arquivo_pib)
+pib <- pib[order(pib$year), ]
+
+cresc_milagre <- mean(pib$NY.GDP.MKTP.KD.ZG[pib$year %in% 1968:1973])
+cresc_anos80  <- mean(pib$NY.GDP.MKTP.KD.ZG[pib$year %in% 1981:1990])
+data_acesso   <- format(attr(pib, "data_acesso"), "%d/%m/%Y")
+ano_inicial   <- as.character(min(pib$year))  # como texto: anos não levam ponto
+ano_final     <- as.character(max(pib$year))
+```
+
+No documento: Segundo os dados do Banco Mundial [@worldbankwdi], acessados em `r data_acesso`, o PIB brasileiro cresceu, em média, `r num(cresc_milagre, 1)`% ao ano entre 1968 e 1973, contra `r num(cresc_anos80, 1)`% ao ano na década de 1980. A @fig-pib mostra a série completa.
+
+::: {#fig-pib}
+
+```{r}
+#| label: grafico-pib
+#| fig-height: 3
+ggplot(pib, aes(x = year, y = NY.GDP.MKTP.KD.ZG)) +
+  annotate("rect", xmin = 1967.5, xmax = 1973.5, ymin = -Inf, ymax = Inf,
+           fill = "grey85") +
+  geom_hline(yintercept = 0, colour = "grey50") +
+  geom_line() +
+  scale_y_continuous(labels = scales::label_number(decimal.mark = ",")) +
+  labs(x = "Ano", y = "Crescimento do PIB (% ao ano)")
+```
+
+[Elaborado pelo autor com dados de @worldbankwdi.]{.fonte}
+[A faixa cinza marca o período de 1968 a 1973.]{.nota}
+
+Crescimento real do PIB do Brasil, `r ano_inicial`--`r ano_final`
+:::
+
+A base entra na lista de referências como qualquer outra obra, com o endereço e a data de acesso. A data de acesso da referência fica no campo `urldate` do `referencias.bib` (ou no campo "Acessado" do Zotero): ao baixar os dados de novo, atualize-a também, para que coincida com a data citada no texto.
+
+## O resultado acompanha os dados
+
+Para ver o modelo funcionando, mude o bloco `dados`, por exemplo, retirando os carros mais rápidos com a linha `carros <- subset(carros, velocidade < 35)`, e renderize de novo. O número de carros, as médias, a tabela, o gráfico, a equação e a frase sobre a significância mudam sozinhos, sem que nenhuma palavra do texto precise ser alterada.
+
+## Boas práticas
+
+a) nunca digite no texto um número que vem dos dados: crie um objeto no bloco de código e use-o com `r knitr::inline_expr("objeto")`;
+b) dê aos objetos nomes que digam o que são, como `vel_media` e `p_valor`, e não `x1` ou `resultado2`;
+c) leia os dados brutos sempre pelo código e nunca os edite à mão; guarde-os na pasta `dados/`;
+d) se a análise usa números aleatórios (simulações, reamostragem), fixe a semente no início, por exemplo, `set.seed(42)`, para que os resultados se repitam;
+e) se um cálculo demora, faça-o em um script separado, na pasta `R/`, que salva o resultado com `saveRDS()`; o capítulo apenas lê o arquivo com `readRDS()`;
+f) registre as versões do R e dos pacotes usados, como no @sec-apendice-sessao;
+g) para que o trabalho continue rodando daqui a alguns anos, use o pacote `renv`\index{renv@\texttt{renv}}: `renv::init()` cria uma biblioteca de pacotes própria do projeto, `renv::snapshot()` grava as versões no arquivo `renv.lock`, e `renv::restore()` reinstala exatamente essas versões em outro computador.

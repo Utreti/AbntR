@@ -1,0 +1,269 @@
+$-- =================================================================
+$-- Elementos pré-textuais (NBR 14724:2024, 4.2.1)
+$-- Ordem: capa, folha de rosto, ficha catalográfica, errata,
+$-- folha de aprovação, dedicatória, agradecimentos, epígrafe, resumo,
+$-- resumo em língua estrangeira, listas e sumário.
+$-- Dados da instituição: arquivo em `instituicoes/` (chave `instituicao:`).
+$-- Dados do trabalho: `_pretextual.yml` (chave `trabalho:`).
+$-- =================================================================
+\abntrpretextual
+\setstretch{1.5}
+
+$-- -----------------------------------------------------------------
+$-- Capa (obrigatória; não é contada na paginação)
+$-- -----------------------------------------------------------------
+\begin{titlingpage}
+\begin{center}
+\normalfont\normalsize
+$if(instituicao.logo)$
+\includegraphics[height=$if(instituicao.logo-altura)$$instituicao.logo-altura$$else$2cm$endif$]{$instituicao.logo$}\par\medskip
+$endif$
+\MakeUppercase{$instituicao.universidade$}
+$if(instituicao.faculdade)$\\\MakeUppercase{$instituicao.faculdade$}$endif$
+$if(instituicao.programa)$\\\MakeUppercase{$instituicao.programa$}$endif$
+
+\vspace*{\fill}
+
+\MakeUppercase{$for(authors)$$it.name.literal$$sep$; $endfor$}
+
+\vspace*{\fill}
+
+{\bfseries\MakeUppercase{$title$}$if(subtitle)$: $subtitle$$endif$\par}
+
+\vspace*{\fill}
+\vspace*{\fill}
+
+$instituicao.local$\\
+$trabalho.ano$
+\end{center}
+\end{titlingpage}
+
+$-- -----------------------------------------------------------------
+$-- Folha de rosto (obrigatória; primeira folha contada)
+$-- -----------------------------------------------------------------
+\clearpage
+\setcounter{page}{1}
+\begin{center}
+\normalfont\normalsize
+\MakeUppercase{$for(authors)$$it.name.literal$$sep$; $endfor$}
+
+\vspace*{\fill}
+
+{\bfseries\MakeUppercase{$title$}$if(subtitle)$: $subtitle$$endif$\par}
+\end{center}
+
+\vspace{1.5cm}
+
+\begin{abntrnatureza}
+$if(trabalho.natureza)$$trabalho.natureza$$else$$instituicao.natureza$$endif$
+$if(trabalho.area)$
+
+\medskip
+Área de concentração: $trabalho.area$
+$endif$
+
+\medskip
+Orientador$if(trabalho.orientadora)$a$endif$: $trabalho.orientador$$trabalho.orientadora$
+$if(trabalho.coorientador)$
+
+Coorientador: $trabalho.coorientador$
+$endif$
+$if(trabalho.coorientadora)$
+
+Coorientadora: $trabalho.coorientadora$
+$endif$
+\end{abntrnatureza}
+
+\vspace*{\fill}
+\begin{center}
+$instituicao.local$\\
+$trabalho.ano$
+\end{center}
+
+$-- -----------------------------------------------------------------
+$-- Ficha catalográfica (obrigatória na versão final)
+$-- Versão digital: logo após a folha de rosto, sem ser contada nem
+$-- numerada (NBR 14724:2024). Onde gerar: `instituicao.ficha-url`.
+$-- -----------------------------------------------------------------
+$if(trabalho.ficha-catalografica)$
+\clearpage
+\IfFileExists{$trabalho.ficha-catalografica$}{%
+$if(trabalho.ficha-pagina-inteira)$
+  \includepdf[pages=1,pagecommand={\thispagestyle{empty}}]{$trabalho.ficha-catalografica$}%
+$else$
+  \null\vfill
+  \begin{center}
+  \includegraphics[width=0.9\textwidth]{$trabalho.ficha-catalografica$}
+  \end{center}
+$endif$
+}{%
+  \null\vfill
+  \begin{center}
+  \fbox{\begin{minipage}{12.5cm}\centering\fontereduzida\setstretch{1}
+  Espaço reservado para a ficha catalográfica.\\[0.5em]
+  Arquivo não encontrado: \texttt{\detokenize{$trabalho.ficha-catalografica$}}.\\[0.5em]
+  Gere a ficha com a biblioteca da sua instituição$if(instituicao.ficha-url)$
+  (\url{$instituicao.ficha-url$})$endif$ e salve-a no caminho indicado
+  em \texttt{\_pretextual.yml}.
+  \end{minipage}}
+  \end{center}
+}
+\clearpage
+\addtocounter{page}{-1}
+$endif$
+
+$-- -----------------------------------------------------------------
+$-- Errata (opcional)
+$-- -----------------------------------------------------------------
+$if(trabalho.errata)$
+\abntrtitulopretextual{Errata}
+\noindent
+$trabalho.errata$
+$endif$
+
+$-- -----------------------------------------------------------------
+$-- Folha de aprovação (obrigatória)
+$-- -----------------------------------------------------------------
+\clearpage
+\begin{center}
+\normalfont\normalsize
+\MakeUppercase{$for(authors)$$it.name.literal$$sep$; $endfor$}
+
+\vspace{2cm}
+
+{\bfseries\MakeUppercase{$title$}$if(subtitle)$: $subtitle$$endif$\par}
+\end{center}
+
+\vspace{1.5cm}
+
+\begin{abntrnatureza}
+$if(trabalho.natureza)$$trabalho.natureza$$else$$instituicao.natureza$$endif$
+\end{abntrnatureza}
+
+\vspace{1.5cm}
+
+\noindent Aprovada em: $if(trabalho.data-aprovacao)$$trabalho.data-aprovacao$$else$$instituicao.local$, \underline{\hspace{1.2cm}} de \underline{\hspace{3cm}} de $trabalho.ano$.$endif$
+
+\vspace{1.5cm}
+
+\noindent BANCA EXAMINADORA:
+
+\vspace{1cm}
+{\setstretch{1}
+$for(trabalho.banca)$
+\noindent $it.nome$$if(it.papel)$ \textendash\ $it.papel$$endif$\\
+$it.instituicao$
+
+\vspace{1.2cm}
+$endfor$
+}
+
+$-- -----------------------------------------------------------------
+$-- Dedicatória (opcional)
+$-- -----------------------------------------------------------------
+$if(trabalho.dedicatoria)$
+\begin{abntrinferiordireita}
+\itshape
+$trabalho.dedicatoria$
+\end{abntrinferiordireita}
+$endif$
+
+$-- -----------------------------------------------------------------
+$-- Agradecimentos (opcional)
+$-- -----------------------------------------------------------------
+$if(trabalho.agradecimentos)$
+\abntrtitulopretextual{Agradecimentos}
+$trabalho.agradecimentos$
+$endif$
+
+$-- -----------------------------------------------------------------
+$-- Epígrafe (opcional; citação conforme NBR 10520)
+$-- -----------------------------------------------------------------
+$if(trabalho.epigrafe)$
+\begin{abntrinferiordireita}
+$trabalho.epigrafe$
+$if(trabalho.epigrafe-fonte)$
+
+\hfill $trabalho.epigrafe-fonte$
+$endif$
+\end{abntrinferiordireita}
+$endif$
+
+$-- -----------------------------------------------------------------
+$-- Resumo na língua vernácula (obrigatório; NBR 6028:2021)
+$-- Bloco único, sem recuo, espaçamento 1,5; palavras-chave separadas
+$-- por ponto e vírgula e finalizadas por ponto.
+$-- -----------------------------------------------------------------
+\abntrtitulopretextual{Resumo}
+{\setlength{\parindent}{0pt}
+$trabalho.resumo$
+
+\medskip
+\textbf{Palavras-chave:} $for(trabalho.palavras-chave)$$it$$sep$; $endfor$.\par}
+
+$-- -----------------------------------------------------------------
+$-- Resumo em língua estrangeira (obrigatório)
+$-- -----------------------------------------------------------------
+\abntrtitulopretextual{$if(trabalho.resumo-estrangeiro-titulo)$$trabalho.resumo-estrangeiro-titulo$$else$Abstract$endif$}
+{\setlength{\parindent}{0pt}
+$if(trabalho.resumo-estrangeiro-babel)$\begin{otherlanguage*}{$trabalho.resumo-estrangeiro-babel$}$endif$
+$trabalho.resumo-estrangeiro$
+
+\medskip
+\textbf{$if(trabalho.palavras-chave-estrangeiro-rotulo)$$trabalho.palavras-chave-estrangeiro-rotulo$$else$Keywords$endif$:} $for(trabalho.palavras-chave-estrangeiro)$$it$$sep$; $endfor$.
+$if(trabalho.resumo-estrangeiro-babel)$\end{otherlanguage*}$endif$
+\par}
+
+$-- -----------------------------------------------------------------
+$-- Listas (opcionais): ilustrações, tabelas, quadros, siglas, símbolos
+$-- -----------------------------------------------------------------
+$-- Sumário e listas: clicáveis, em preto por padrão (defina `toccolor`
+$-- no _quarto.yml para colori-los).
+\hypersetup{linkcolor=$if(toccolor)$$toccolor$$else$black$endif$}
+$if(lof)$
+\clearpage
+\listoffigures*
+$endif$
+$if(lot)$
+\clearpage
+\listoftables*
+$endif$
+$if(loq)$
+\clearpage
+\listadequadros
+$endif$
+
+$if(trabalho.siglas)$
+\abntrtitulopretextual{Lista de abreviaturas e siglas}
+\noindent
+\begin{tabular}{@{}p{2.8cm}p{\dimexpr\textwidth-2.8cm-\tabcolsep\relax}@{}}
+$for(trabalho.siglas)$
+$it.sigla$ & $it.descricao$ \\
+$endfor$
+\end{tabular}
+$endif$
+
+$if(trabalho.simbolos)$
+\abntrtitulopretextual{Lista de símbolos}
+\noindent
+\begin{tabular}{@{}p{2.8cm}p{\dimexpr\textwidth-2.8cm-\tabcolsep\relax}@{}}
+$for(trabalho.simbolos)$
+$it.simbolo$ & $it.descricao$ \\
+$endfor$
+\end{tabular}
+$endif$
+
+$-- -----------------------------------------------------------------
+$-- Sumário (obrigatório; NBR 6027)
+$-- -----------------------------------------------------------------
+\clearpage
+{\setstretch{1}
+\renewcommand*{\contentsname}{$if(toc-title)$$toc-title$$else$Sumário$endif$}
+\tableofcontents*
+}
+$if(colorlinks)$
+\hypersetup{linkcolor=$if(linkcolor)$$linkcolor$$else$Maroon$endif$}
+$endif$
+
+$-- Início da parte textual: numeração visível a partir daqui.
+\abntrtextual

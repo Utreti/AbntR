@@ -1,0 +1,55 @@
+# =====================================================================
+# Configuração do projeto
+# =====================================================================
+
+project:
+  type: book
+  output-dir: _output
+  execute-dir: project   # o código roda a partir da raiz do projeto
+
+lang: pt-BR
+
+# Dados da instituição (troque o arquivo para mudar de instituição)
+# e dados do trabalho (capa, folha de rosto, banca, resumos, siglas).
+metadata-files:
+  - instituicoes/ppge-ufrgs.yml
+  - _pretextual.yml
+
+book:
+  title: "Modelo AbntR"
+  subtitle: "trabalhos acadêmicos reprodutíveis com Quarto, R e ABNT"   # escrito como deve aparecer (inicial minúscula)
+  author: "Nome Completo do Autor"
+  date: "2026"
+  chapters:
+    - index.qmd                          # 1 Introdução
+    - capitulos/02-como-usar.qmd         # 2 Como usar o modelo
+    - capitulos/03-citacoes.qmd          # 3 Citações
+    - capitulos/04-elementos-texto.qmd   # 4 Elementos do texto
+    - capitulos/05-r-reprodutivel.qmd    # 5 Análise reprodutível com R
+    - capitulos/06-consideracoes.qmd     # 6 Considerações finais
+    - capitulos/referencias.qmd          # sem indicativo numérico
+    - capitulos/glossario.qmd            # opcional
+  appendices:
+    - capitulos/apendice-a.qmd
+
+bibliography: referencias.bib
+
+execute:
+  freeze: auto     # só recalcula o código de arquivos alterados
+  echo: false      # o código não aparece no PDF (mude por bloco com #| echo: true)
+  warning: false
+  message: false
+
+knitr:
+  opts_chunk:
+    dev: "cairo_pdf"
+    fig.width: 6
+    fig.height: 4
+
+format:
+  abntr-pdf:
+    lof: true          # Lista de ilustrações
+    lot: true          # Lista de tabelas
+    loq: true          # Lista de quadros
+    # Índice remissivo (opcional): remova a linha abaixo para não incluí-lo.
+    include-after-body: capitulos/indice.tex

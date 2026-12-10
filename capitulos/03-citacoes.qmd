@@ -1,0 +1,226 @@
+# Citações {#sec-citacoes}
+
+```{r}
+#| label: setup
+#| include: false
+source("R/_setup.R")
+```
+
+Citação é a menção, no texto, de uma informação extraída de outra fonte [@abnt10520]. Há três tipos:
+
+a) citação direta: transcrição literal de parte da obra consultada;
+b) citação indireta: texto próprio, baseado na obra consultada;
+c) citação de citação: citação de um texto ao qual não se teve acesso, apenas à obra que o cita.
+
+Em todos os casos, o Quarto monta a chamada no texto e a referência no fim do trabalho a partir da chave da obra no arquivo `referencias.bib`. Nos exemplos deste capítulo, o primeiro bloco mostra o que se escreve no arquivo `.qmd` e o parágrafo seguinte mostra o resultado no documento.
+
+## Sistema autor-data
+
+O modelo usa o sistema autor-data: a fonte é indicada pelo sobrenome do autor, ou pelo nome da entidade responsável, seguido do ano de publicação e, na citação direta, da página. Desde a NBR 10520:2023, o sobrenome aparece em letras maiúsculas e minúsculas tanto dentro quanto fora dos parênteses, e não mais em caixa alta dentro deles. O estilo de citação do modelo já segue essa regra.
+
+Toda obra citada deve constar nas referências, e toda obra das referências deve ser citada no texto [@guiaicbs2025]. O Quarto garante as duas coisas: só entram na lista final as obras efetivamente citadas, mesmo que o arquivo `.bib` tenha outras.
+
+## Citação indireta
+
+Na citação indireta\index{citacao indireta@citação indireta}, o texto é seu, e a ideia é do autor citado. A indicação da página é opcional. A forma mais comum põe a chamada entre colchetes, ao fim da frase:
+
+```markdown
+A reprodutibilidade funciona como um padrão mínimo para avaliar
+resultados quando a replicação independente não é possível [@peng2011].
+```
+
+No documento: A reprodutibilidade funciona como um padrão mínimo para avaliar resultados quando a replicação independente não é possível [@peng2011].
+
+Quando o autor faz parte da frase, a chave vai sem colchetes, e o ano aparece entre parênteses:
+
+```markdown
+Segundo @peng2011, a reprodutibilidade funciona como um padrão mínimo.
+```
+
+No documento: Segundo @peng2011, a reprodutibilidade funciona como um padrão mínimo.
+
+Se o nome do autor já foi escrito na frase, o sinal de menos antes da chave mostra só o ano:
+
+```markdown
+Peng [-@peng2011] trata a reprodutibilidade como um padrão mínimo.
+```
+
+No documento: Peng [-@peng2011] trata a reprodutibilidade como um padrão mínimo.
+
+Várias obras na mesma chamada são separadas por ponto e vírgula:
+
+```markdown
+A ideia de publicar código e dados com o texto não é nova
+[@buckheit1995; @peng2011].
+```
+
+No documento: A ideia de publicar código e dados com o texto não é nova [@buckheit1995; @peng2011].
+
+Outras situações são resolvidas pelo próprio estilo de citação, sem nada especial no texto:
+
+a) dois autores são separados por ponto e vírgula: [@buckheit1995];
+b) obras com quatro ou mais autores mostram o primeiro seguido de *et al.*: [@quarto2022];
+c) uma entidade como autora aparece pelo nome completo: [@abnt14724];
+d) obras do mesmo autor e do mesmo ano recebem letras após o ano: [@abnt6024; @abnt6027].
+
+## Citação direta curta
+
+A citação direta\index{citacao direta@citação direta} de até três linhas fica no próprio parágrafo, entre aspas duplas, com a página indicada depois da chave:
+
+```markdown
+"A citação direta de até três linhas deve ser incorporada ao parágrafo
+entre aspas duplas, com o mesmo espaçamento do texto"
+[@guiaicbs2025, p. 27].
+```
+
+No documento: "A citação direta de até três linhas deve ser incorporada ao parágrafo entre aspas duplas, com o mesmo espaçamento do texto" [@guiaicbs2025, p. 27].
+
+Quando o documento não tem páginas, como uma página da internet, indica-se outra localização do trecho, se houver, como a seção: `[@rintro, seção 1.1]`.
+
+## Citação direta longa
+
+A citação direta com mais de três linhas fica em parágrafo próprio, com recuo de 4 cm da margem esquerda, espaçamento simples, fonte menor e sem aspas [@guiaicbs2025]. No Quarto, basta começar as linhas com o sinal `>`; o modelo aplica a formatação. A chamada fica no fim, antes do ponto final:
+
+```markdown
+> The term "environment" is intended to characterize it as a fully
+> planned and coherent system, rather than an incremental accretion of
+> very specific and inflexible tools, as is frequently the case with
+> other data analysis software. [...] However, most programs written in
+> R are essentially ephemeral, written for a single piece of data
+> analysis [@rintro, seção 1.1].
+```
+
+No documento:
+
+> The term "environment" is intended to characterize it as a fully planned and coherent system, rather than an incremental accretion of very specific and inflexible tools, as is frequently the case with other data analysis software. [...] However, most programs written in R are essentially ephemeral, written for a single piece of data analysis [@rintro, seção 1.1].
+
+O trecho foi mantido no idioma original. A alternativa, mostrada na seção seguinte, é traduzi-lo e indicar a tradução.
+
+## Supressões, acréscimos, destaques e traduções
+
+Na citação direta, qualquer alteração do texto original precisa ser sinalizada [@guiaicbs2025]:
+
+a) supressão de parte do trecho: `[...]`;
+b) acréscimo ou comentário seu dentro da citação: entre colchetes;
+c) destaque seu: itálico, negrito ou sublinhado, com a expressão "grifo nosso" na chamada. Se o destaque já estiver no original, usa-se "grifo do autor";
+d) tradução sua de um texto em outra língua: a expressão "tradução nossa" na chamada.
+
+As expressões vão depois da página, na mesma chamada:
+
+```markdown
+"Seu uso [da citação de citação] deve ser limitado ao essencialmente
+necessário [...]" [@guiaicbs2025, p. 28].
+
+"Seu uso deve ser limitado ao essencialmente necessário, privilegiando
+a consulta e a citação da *obra original* sempre que possível"
+[@guiaicbs2025, p. 28, grifo nosso].
+
+"R é um conjunto integrado de recursos de software para manipulação de
+dados, cálculo e exibição gráfica" [@rintro, seção 1.1, tradução nossa].
+```
+
+No documento: "Seu uso [da citação de citação] deve ser limitado ao essencialmente necessário [...]" [@guiaicbs2025, p. 28].
+
+"Seu uso deve ser limitado ao essencialmente necessário, privilegiando a consulta e a citação da *obra original* sempre que possível" [@guiaicbs2025, p. 28, grifo nosso].
+
+"R é um conjunto integrado de recursos de software para manipulação de dados, cálculo e exibição gráfica" [@rintro, seção 1.1, tradução nossa].
+
+## Citação de citação
+
+A citação de citação\index{citacao de citacao@citação de citação}, indicada pela expressão latina *apud*\index{apud@\textit{apud}} ("citado por"), é usada quando não se teve acesso à obra original, apenas à obra que a cita. Deve ser evitada sempre que o original estiver disponível. No texto, aparecem o autor original, o ano do original e, depois de *apud*, a obra consultada. Só a obra consultada entra na lista de referências; a referência do original vai em nota de rodapé [@guiaicbs2025].
+
+Com o autor original na frase:
+
+```markdown
+Knuth [1984 *apud* @xie2015] propôs a programação literária, em que o
+programa é escrito para ser lido por pessoas, com o código intercalado
+ao texto.^[KNUTH, D. E. Literate programming. **The Computer Journal**,
+[*s. l.*], vol. 27, nº 2, p. 97--111, 1984.]
+```
+
+No documento: Knuth [1984 *apud* @xie2015] propôs a programação literária, em que o programa é escrito para ser lido por pessoas, com o código intercalado ao texto.^[KNUTH, D. E. Literate programming. **The Computer Journal**, [*s. l.*], vol. 27, nº 2, p. 97--111, 1984.]
+
+Entre parênteses, ao fim da frase, o autor original entra antes de *apud*:
+
+```markdown
+A programação literária intercala código e texto
+[Knuth, 1984 *apud* @xie2015].
+```
+
+No documento: A programação literária intercala código e texto [Knuth, 1984 *apud* @xie2015].
+
+A nota de rodapé é escrita à mão, no formato das referências, porque o original não está no arquivo `.bib`: se estivesse e fosse citado, entraria na lista final, o que a norma não admite para uma obra não consultada. O negrito do título da obra, nessa nota, é o destaque que a NBR 6023 exige nas referências.
+
+## Notas de rodapé
+
+As notas de rodapé\index{nota de rodape@nota de rodapé} esclarecem pontos que não cabem no texto ou indicam as referências do tipo *apud*. São numeradas em sequência única em todo o trabalho e ficam em fonte menor e espaçamento simples [@guiaicbs2025]. No Quarto, a nota é escrita no próprio parágrafo, logo após a palavra ou a pontuação a que se refere:
+
+```markdown
+O modelo usa o sistema autor-data.^[O sistema numérico não pode ser
+usado quando o trabalho tem notas de rodapé.]
+```
+
+No documento: O modelo usa o sistema autor-data.^[O sistema numérico não pode ser usado quando o trabalho tem notas de rodapé.]
+
+## Fontes informais e trabalhos não publicados
+
+Algumas informações vêm de fontes que o leitor não pode consultar, e por isso não entram na lista de referências [@guiaicbs2025]:
+
+a) palestras, discursos, aulas e comunicações pessoais: a informação é indicada no texto, e a origem, em nota de rodapé;
+b) trabalhos aceitos para publicação, mas ainda não publicados: a chamada leva a expressão "no prelo", e a referência termina com "No prelo.";
+c) trabalhos em elaboração ou submetidos para publicação: devem ser citados com muito critério, porque a citação pressupõe um documento que o leitor possa acessar. A menção é feita no texto, com os detalhes em nota de rodapé.
+
+```markdown
+O diretor destacou a importância da produção científica da
+universidade.^[Palestra proferida no auditório da Faculdade, em
+10 de julho de 2026.]
+
+A atividade neural oscilatória ... [@chave, no prelo].
+```
+
+## Tipos de referência
+
+Cada tipo de documento tem elementos próprios na referência [@abnt6023]. No Zotero\index{Zotero}, o que define esses elementos é o tipo do item. O @qdr-tipos-zotero indica o tipo a usar nos casos mais comuns, com os nomes da interface do Zotero em inglês.
+
+::: {#qdr-tipos-zotero}
+
+```{r}
+#| label: quadro-tipos
+tipos_ref <- data.frame(
+  Documento = c("Livro", "Capítulo de livro", "Artigo de periódico",
+                "Tese ou dissertação", "Texto para discussão, working paper",
+                "Lei, decreto, medida provisória", "Resolução, portaria, circular",
+                "Notícia de jornal", "Base de dados, página da internet",
+                "Programa de computador, pacote do R"),
+  `Tipo no Zotero` = c("Book", "Book Section", "Journal Article", "Thesis",
+                       "Report (número no campo Report Number)",
+                       "Statute", "Statute", "Newspaper Article", "Web Page",
+                       "Computer Program"),
+  check.names = FALSE
+)
+quadro(tipos_ref, larguras = c("6.5cm", "7.5cm"))
+```
+
+[Elaborado pelo autor.]{.fonte}
+
+Tipo de item no Zotero para cada tipo de documento
+:::
+
+Alguns exemplos, citados aqui para que apareçam na lista de referências:
+
+a) legislação, com a jurisdição como autora e a ementa no título: [@lrf2000];
+b) artigo que apresenta uma base de dados, que é a forma recomendada de citar bases como a Penn World Table: [@feenstra2015];
+c) base de dados consultada online, com endereço e data de acesso: [@sidra];
+d) programa de computador: [@rcore2026].
+
+Na legislação, o título do item no Zotero deve conter a epígrafe (tipo, número e data) seguida da ementa, que pode ser abreviada com `[...]` quando muito longa [@guiaicbs2025]. Confira cada tipo novo na lista de referências antes da versão final: o resultado depende dos campos preenchidos no Zotero.
+
+## Lista de referências
+
+A lista de referências é gerada no fim do trabalho, em ordem alfabética, alinhada à esquerda, em espaçamento simples e com uma linha em branco entre as obras [@abnt6023]. O lugar onde ela aparece é definido pelo arquivo `capitulos/referencias.qmd`.
+
+Os elementos "Disponível em:" e "Acesso em:" só são exigidos para documentos consultados online. Por isso, o modelo os omite, junto com o DOI, para livros e artigos, e os mantém para páginas web e bases de dados. Se um artigo foi lido online e você quiser manter o endereço, inclua a chave dele no `_quarto.yml`:
+
+```yaml
+manter-acesso-online: [peng2011]
+```
