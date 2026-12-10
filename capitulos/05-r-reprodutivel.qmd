@@ -295,4 +295,66 @@ c) leia os dados brutos sempre pelo código e nunca os edite à mão; guarde-os 
 d) se a análise usa números aleatórios (simulações, reamostragem), fixe a semente no início, por exemplo, `set.seed(42)`, para que os resultados se repitam;
 e) se um cálculo demora, faça-o em um script separado, na pasta `R/`, que salva o resultado com `saveRDS()`; o capítulo apenas lê o arquivo com `readRDS()`;
 f) registre as versões do R e dos pacotes usados, como no @sec-apendice-sessao;
-g) para que o trabalho continue rodando daqui a alguns anos, use o pacote `renv`\index{renv@\texttt{renv}}: `renv::init()` cria uma biblioteca de pacotes própria do projeto, `renv::snapshot()` grava as versões no arquivo `renv.lock`, e `renv::restore()` reinstala exatamente essas versões em outro computador.
+g) para que o trabalho continue rodando daqui a alguns anos, use o pacote `renv`\index{renv@\texttt{renv}}, como mostra a @sec-renv.
+
+
+## Versões dos pacotes com `renv` {#sec-renv}
+
+Os pacotes do R mudam: uma função muda de nome, um argumento passa a ter outro valor padrão, uma tabela sai com outra formatação. Um trabalho que renderiza hoje pode falhar, ou dar números diferentes, depois de uma atualização. O pacote `renv`\index{renv@\texttt{renv}} resolve isso dando ao projeto uma biblioteca de pacotes própria, separada da biblioteca geral do R, e um arquivo que registra a versão exata de cada pacote usado.
+
+### Começar a usar
+
+Com o projeto aberto (no RStudio, abra o arquivo `.Rproj`; no terminal, entre na pasta do projeto), rode uma única vez no console:
+
+```{r}
+#| label: renv-init
+#| echo: true
+#| eval: false
+install.packages("renv")
+renv::init()
+```
+
+O `renv::init()` procura nos arquivos do projeto os pacotes usados (as chamadas a `library()` e `pacote::função()`), copia-os para a biblioteca do projeto e cria três itens:
+
+a) `renv.lock`: a lista dos pacotes, com versão e origem de cada um;
+b) `renv/`: a pasta com a biblioteca do projeto e o script `renv/activate.R`;
+c) `.Rprofile`: uma linha que ativa o `renv` sempre que o R é aberto na pasta do projeto.
+
+Depois disso, reinicie o R. A partir de agora, `library()` usa os pacotes da biblioteca do projeto.
+
+### O dia a dia
+
+Instale pacotes normalmente, com `install.packages()`; eles vão para a biblioteca do projeto. Quando o trabalho estiver funcionando com um pacote novo, ou depois de atualizar algum, grave o estado atual:
+
+```{r}
+#| label: renv-snapshot
+#| echo: true
+#| eval: false
+renv::status()    # mostra o que mudou desde o último registro
+renv::snapshot()  # grava as versões atuais no renv.lock
+```
+
+Se uma atualização quebrar o trabalho, `renv::restore()` volta os pacotes para as versões gravadas no `renv.lock`.
+
+### Em outro computador
+
+Quem baixar o projeto (o orientador, um coautor ou você mesmo em um computador novo) abre a pasta no R e roda:
+
+```{r}
+#| label: renv-restore
+#| echo: true
+#| eval: false
+renv::restore()
+```
+
+O `renv` instala as mesmas versões gravadas no `renv.lock`. Na primeira vez, isso pode demorar alguns minutos, porque os pacotes são baixados e, às vezes, compilados.
+
+### O que vai para o Git
+
+Envie para o repositório o `renv.lock`, o `.Rprofile` e o `renv/activate.R`. Não envie a biblioteca (`renv/library/`), que é grande e depende do sistema operacional; o próprio `renv` cria um `renv/.gitignore` que já a deixa de fora.
+
+### Cuidados
+
+a) o `renv` guarda as versões dos pacotes do R, mas não as do próprio R, do Quarto nem do LaTeX; anote essas versões, como no @sec-apendice-sessao;
+b) os resultados guardados em `_freeze/` não são refeitos quando um pacote muda; depois de `renv::restore()` ou de uma atualização, apague a pasta `_freeze/` e renderize o trabalho inteiro de novo para conferir que tudo continua igual;
+c) pacotes usados apenas fora dos capítulos, como os de scripts da pasta `R/`, também são encontrados pelo `renv::init()`; se algum faltar, instale-o e rode `renv::snapshot()`.
