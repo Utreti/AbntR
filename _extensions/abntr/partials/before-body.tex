@@ -109,7 +109,7 @@ $endif$
   \end{center}
 }
 \clearpage
-\addtocounter{page}{-1}
+\abntrfichanaocontada
 $endif$
 
 $-- -----------------------------------------------------------------
@@ -144,6 +144,7 @@ $if(trabalho.natureza)$$trabalho.natureza$$else$$instituicao.natureza$$endif$
 
 \noindent Aprovada em: $if(trabalho.data-aprovacao)$$trabalho.data-aprovacao$$else$$instituicao.local$, \underline{\hspace{1.2cm}} de \underline{\hspace{3cm}} de $trabalho.ano$.$endif$
 
+$if(trabalho.banca)$
 \vspace{1.5cm}
 
 \noindent BANCA EXAMINADORA:
@@ -157,6 +158,7 @@ $it.instituicao$
 \vspace{1.2cm}
 $endfor$
 }
+$endif$
 
 $-- -----------------------------------------------------------------
 $-- Dedicatória (opcional)
@@ -197,9 +199,10 @@ $-- -----------------------------------------------------------------
 \abntrtitulopretextual{Resumo}
 {\setlength{\parindent}{0pt}
 $trabalho.resumo$
+$if(trabalho.palavras-chave)$
 
 \medskip
-\textbf{Palavras-chave:} $for(trabalho.palavras-chave)$$it$$sep$; $endfor$.\par}
+\textbf{Palavras-chave:} $for(trabalho.palavras-chave)$$it$$sep$; $endfor$.$endif$\par}
 
 $-- -----------------------------------------------------------------
 $-- Resumo em língua estrangeira (obrigatório)
@@ -208,9 +211,10 @@ $-- -----------------------------------------------------------------
 {\setlength{\parindent}{0pt}
 $if(trabalho.resumo-estrangeiro-babel)$\begin{otherlanguage*}{$trabalho.resumo-estrangeiro-babel$}$endif$
 $trabalho.resumo-estrangeiro$
+$if(trabalho.palavras-chave-estrangeiro)$
 
 \medskip
-\textbf{$if(trabalho.palavras-chave-estrangeiro-rotulo)$$trabalho.palavras-chave-estrangeiro-rotulo$$else$Keywords$endif$:} $for(trabalho.palavras-chave-estrangeiro)$$it$$sep$; $endfor$.
+\textbf{$if(trabalho.palavras-chave-estrangeiro-rotulo)$$trabalho.palavras-chave-estrangeiro-rotulo$$else$Keywords$endif$:} $for(trabalho.palavras-chave-estrangeiro)$$it$$sep$; $endfor$.$endif$
 $if(trabalho.resumo-estrangeiro-babel)$\end{otherlanguage*}$endif$
 \par}
 
@@ -220,17 +224,15 @@ $-- -----------------------------------------------------------------
 $-- Sumário e listas: clicáveis, em preto por padrão (defina `toccolor`
 $-- no _quarto.yml para colori-los).
 \hypersetup{linkcolor=$if(toccolor)$$toccolor$$else$black$endif$}
+$-- Listas sem nenhum item são omitidas automaticamente.
 $if(lof)$
-\clearpage
-\listoffigures*
+\abntrselista{fig}{\clearpage\listoffigures*}
 $endif$
 $if(lot)$
-\clearpage
-\listoftables*
+\abntrselista{tab}{\clearpage\listoftables*}
 $endif$
 $if(loq)$
-\clearpage
-\listadequadros
+\abntrselista{qdr}{\clearpage\listadequadros}
 $endif$
 
 $if(trabalho.siglas)$

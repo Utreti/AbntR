@@ -20,6 +20,7 @@ book:
   subtitle: "trabalhos acadêmicos reprodutíveis com Quarto, R e ABNT"   # escrito como deve aparecer (inicial minúscula)
   author: "Nome Completo do Autor"
   date: "2026"
+  output-file: "Modelo-AbntR"   # nome do PDF em _output/ (sem a extensão)
   chapters:
     - index.qmd                          # 1 Introdução
     - capitulos/02-como-usar.qmd         # 2 Como usar o modelo
@@ -35,7 +36,9 @@ book:
 bibliography: referencias.bib
 
 execute:
-  freeze: auto     # só recalcula o código de arquivos alterados
+  # Todo o código roda a cada renderização, para que o texto acompanhe
+  # sempre os dados. Com modelos demorados, use `freeze: auto` (ver Cap. 2).
+  freeze: false
   echo: false      # o código não aparece no PDF (mude por bloco com #| echo: true)
   warning: false
   message: false

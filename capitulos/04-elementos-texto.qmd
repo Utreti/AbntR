@@ -132,7 +132,23 @@ Distância de frenagem e velocidade
 A @fig-dispersao mostra ...
 ````
 
-A numeração é automática, e a remissão `@fig-dispersao` vira "Figura 1" no texto. O @sec-r-reprodutivel traz exemplos completos de tabela e gráfico.
+A numeração é automática, e a remissão `@fig-dispersao` vira "Figura 1" no texto. O @sec-r-reprodutivel traz exemplos completos de tabela e gráfico. As listas de ilustrações, de tabelas e de quadros só aparecem no PDF quando há ao menos um item de cada tipo.
+
+### Imagens prontas
+
+Uma imagem que não é gerada pelo R, como um mapa, um fluxograma ou uma foto, fica na pasta `figuras/` e é inserida com a sintaxe de imagem do Markdown, dentro do mesmo tipo de bloco:
+
+```markdown
+::: {#fig-fluxograma}
+![](../figuras/fluxograma.png){width=80%}
+
+[Elaborado pelo autor.]{.fonte}
+
+Etapas da pesquisa
+:::
+```
+
+O caminho da imagem parte da pasta do arquivo `.qmd`. Como os capítulos ficam em `capitulos/`, é preciso subir um nível com `../`. Escrito como `figuras/fluxograma.png`, o caminho falha e o PDF não é gerado. Só no `index.qmd`, que fica na raiz do projeto, o caminho começa direto em `figuras/`. Prefira imagens em PNG ou PDF, sem espaços nem acentos no nome do arquivo.
 
 ### Material de outros autores
 
@@ -234,7 +250,13 @@ Para não incluir o glossário, retire o arquivo da lista `chapters` do `_quarto
 
 ### Apêndices e anexos
 
-Apêndice é um texto ou documento elaborado pelo próprio autor, e anexo é um documento de outra autoria, incluídos para complementar o trabalho [@abnt14724]. São identificados por letras maiúsculas consecutivas e pelo título, como em "APÊNDICE A – TÍTULO". No modelo, os apêndices são listados em `appendices` no `_quarto.yml`. Para incluir anexos, acrescente, no fim da mesma lista, um arquivo que comece com o comando `\anexos` em um bloco LaTeX, seguido dos anexos.
+Apêndice é um texto ou documento elaborado pelo próprio autor, e anexo é um documento de outra autoria, incluídos para complementar o trabalho [@abnt14724]. São identificados por letras maiúsculas consecutivas e pelo título, como em "APÊNDICE A – TÍTULO". No modelo, os apêndices são listados em `appendices` no `_quarto.yml`. Para incluir anexos, acrescente os arquivos no fim da mesma lista e marque o título do primeiro anexo com `{.anexo}`:
+
+```markdown
+# Lei de criação do programa {.anexo}
+```
+
+A partir dele, os títulos passam a "ANEXO A – LEI DE CRIAÇÃO DO PROGRAMA", "ANEXO B" e assim por diante.
 
 ### Índice
 

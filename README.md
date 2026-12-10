@@ -23,6 +23,13 @@ e mostra o que escrever no arquivo `.qmd` e o resultado no documento.
 - Análise reprodutível com o conjunto de dados `cars`: números no texto
   com `` `r objeto` ``, tabela, gráfico, equação preenchida com os
   coeficientes estimados e frases que mudam com o resultado.
+- Tabela de regressão com vários modelos lado a lado (`modelsummary`) e
+  dados oficiais baixados pelo próprio código (Banco Mundial, pacote
+  `WDI`), com a data de acesso registrada.
+- Quadros com lista própria, fontes e notas de ilustrações e tabelas,
+  normas do IBGE para tabelas, tipos de referência no Zotero,
+  elementos pré-textuais (errata, epígrafe, siglas, símbolos),
+  glossário, apêndices e índice remissivo (NBR 6034:2004).
 
 
 ## Normas e versões
@@ -45,7 +52,7 @@ Versões com que o modelo foi escrito e testado (dezembro de 2026, Linux):
 
 - **R** 4.6.2, com os pacotes `knitr`, `rmarkdown`, `ggplot2`, `scales`,
   `kableExtra`, `modelsummary`, `WDI`, `renv` e `tinytex`;
-- **Quarto** 1.8.27 (mínimo: 1.4, necessário para os quadros);
+- **Quarto** 1.8.27 (mínimo: 1.5);
 - **LaTeX**: TinyTeX (TeX Live 2026), motor **LuaLaTeX**, classe `memoir`,
   fonte TeX Gyre Termes (`tex-gyre`), pacotes `etoolbox`, `indentfirst`,
   `graphicx`, `array`, `pdfpages`, `caption`, `icomma`, além

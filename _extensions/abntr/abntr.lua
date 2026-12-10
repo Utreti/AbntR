@@ -1,14 +1,17 @@
 --[[
-abntr-ufrgs.lua
+abntr.lua
 
-Pequenas conveniências de marcação para o formato abntr-ufrgs:
+Pequenas conveniências de marcação para o formato abntr:
 
   [IBGE (2020).]{.fonte}   -> "Fonte: IBGE (2020)."  (abaixo de figura/tabela)
   [Texto.]{.nota}          -> "Nota: Texto."
 
-No PDF, viram os comandos \fonte{} e \nota{} definidos em abntr-ufrgs.tex
+No PDF, viram os comandos \fonte{} e \nota{} definidos em abntr.tex
 (fonte reduzida, alinhamento único). Em outros formatos (HTML, DOCX),
 o rótulo é inserido como texto simples.
+
+Anexos: marque o título do primeiro anexo com {.anexo}:
+  # Título do anexo {.anexo}    -> "ANEXO A – TÍTULO DO ANEXO"
 
 Referências de obras consultadas offline (NBR 6023):
   "Disponível em:", "Acesso em:" e DOI só são exigidos para documentos
@@ -58,11 +61,28 @@ local function lista_meta(v)
   return t
 end
 
+-- ---------------------------------------------------------------------
+-- Anexos: o primeiro título de capítulo marcado com {.anexo} recebe,
+-- logo antes, o comando \anexos, que troca "APÊNDICE" por "ANEXO" e
+-- reinicia as letras. Um bloco LaTeX no arquivo não basta: o Quarto
+-- move o título do capítulo para antes dele.
+-- ---------------------------------------------------------------------
+local function marca_anexos(doc)
+  if not quarto.doc.is_format("latex") then return end
+  for i, b in ipairs(doc.blocks) do
+    if b.t == "Header" and b.level == 1 and b.classes:includes("anexo") then
+      doc.blocks:insert(i, pandoc.RawBlock("latex", "\\anexos"))
+      return
+    end
+  end
+end
+
 function Pandoc(doc)
+  marca_anexos(doc)
   local opcao = doc.meta["referencias-online"]
-  if opcao ~= nil and pandoc.utils.stringify(opcao) == "todas" then return nil end
+  if opcao ~= nil and pandoc.utils.stringify(opcao) == "todas" then return doc end
   local ok, refs = pcall(pandoc.utils.references, doc)
-  if not ok or refs == nil or #refs == 0 then return nil end
+  if not ok or refs == nil or #refs == 0 then return doc end
   local manter = lista_meta(doc.meta["manter-acesso-online"])
   for _, r in ipairs(refs) do
     if not TIPOS_ONLINE[r.type] and not manter[r.id] then

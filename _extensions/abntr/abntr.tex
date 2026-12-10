@@ -56,9 +56,11 @@
 % ---------------------------------------------------------------------
 % Paginação: algarismos arábicos no canto superior direito,
 % a partir da primeira folha da parte textual (NBR 14724:2024, 5.3).
+% Em frente e verso (classoption twoside), o verso leva o número no
+% canto superior esquerdo. Em oneside, o memoir usa só o cabeçalho ímpar.
 % ---------------------------------------------------------------------
 \makepagestyle{abntr}
-\makeevenhead{abntr}{}{}{\fontereduzida\thepage}
+\makeevenhead{abntr}{\fontereduzida\thepage}{}{}
 \makeoddhead{abntr}{}{}{\fontereduzida\thepage}
 \makeevenfoot{abntr}{}{}{}
 \makeoddfoot{abntr}{}{}{}
@@ -79,6 +81,10 @@
 % As versões do memoir reiniciam a numeração (romanos/arábicos), o que
 % contraria a ABNT: as folhas são contadas desde a folha de rosto.
 \renewcommand{\frontmatter}{\abntrpretextual}
+
+% Ficha catalográfica: na versão digital (oneside) não é contada; em
+% frente e verso, ocupa o verso da folha de rosto e conta como página.
+\newcommand{\abntrfichanaocontada}{\if@twoside\else\addtocounter{page}{-1}\fi}
 \renewcommand{\mainmatter}{\abntrtextual}
 \renewcommand{\backmatter}{\clearpage}
 
@@ -241,7 +247,21 @@
   \addtocontents{toc}{\protect\abntrtocapname{\appendixname}}%
 }
 
-% Anexos: use `\anexos` (bloco LaTeX bruto) antes do primeiro anexo.
+% Listas de ilustrações, tabelas e quadros só aparecem se houver ao
+% menos um item. O total de cada tipo é gravado no .aux ao fim de uma
+% compilação e lido na seguinte (o Quarto compila mais de uma vez).
+\newcommand{\abntrselista}[2]{%
+  \@ifundefined{abntr@total@#1}{#2}{%
+    \ifnum\csname abntr@total@#1\endcsname>0 #2\fi}}
+\newcommand{\abntr@gravatotal}[2]{%
+  \immediate\write\@auxout{\gdef\string\abntr@total@#1{#2}}}
+\AtEndDocument{%
+  \abntr@gravatotal{fig}{\the\value{figure}}%
+  \abntr@gravatotal{tab}{\the\value{table}}%
+  \@ifundefined{c@quadro}{\abntr@gravatotal{qdr}{0}}%
+    {\abntr@gravatotal{qdr}{\the\value{quadro}}}}
+
+% Anexos: inserido pelo filtro abntr.lua antes do título marcado com {.anexo}.
 \providecommand{\anexoname}{Anexo}
 \newcommand{\anexos}{%
   \clearpage

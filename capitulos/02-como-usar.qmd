@@ -20,7 +20,7 @@ b) RStudio: acesse <https://posit.co/download/rstudio-desktop/>, baixe a versão
 c) Quarto: acesse <https://quarto.org/docs/get-started/>, baixe o instalador para Windows (arquivo `.msi`) e instale com as opções padrão. O RStudio já traz uma cópia do Quarto, mas a instalação separada permite usar o comando `quarto` no terminal;
 d) pacotes do R e LaTeX: abra o RStudio, abra o projeto (@sec-abrir) e rode o arquivo `R/instalar_pacotes.R` (@sec-pacotes).
 
-O modelo precisa do Quarto 1.4 ou mais recente (os quadros usam um recurso introduzido nessa versão). Para conferir a versão instalada, digite `quarto --version` no terminal.
+O modelo precisa do Quarto 1.5 ou mais recente. Para conferir a versão instalada, digite `quarto --version` no terminal.
 
 Evite pastas com espaços ou acentos no caminho do projeto, como `C:\Users\João\Meus Documentos`. Prefira algo como `C:\trabalhos\AbntR`.
 
@@ -82,7 +82,7 @@ quarto render
 
 O PDF é salvo na pasta `_output/`. A primeira renderização é mais lenta, porque o LaTeX baixa os pacotes que ainda faltam. Durante a escrita, o comando `quarto preview` atualiza o PDF a cada vez que um arquivo é salvo. O comando é o mesmo no Windows e no Linux.
 
-O projeto usa `freeze: auto`: o código de um capítulo só roda de novo quando o arquivo do capítulo muda. Se você alterar os dados ou um script que o capítulo usa, sem alterar o próprio `.qmd`, apague a pasta `_freeze/` antes de renderizar, para que tudo seja recalculado.
+Por padrão, todo o código roda de novo a cada renderização (`freeze: false` no `_quarto.yml`), e o texto acompanha sempre os dados. Se o trabalho tiver modelos que demoram a rodar, troque para `freeze: auto`: o Quarto guarda os resultados na pasta `_freeze/` e só roda de novo o código de um capítulo quando o arquivo `.qmd` desse capítulo muda. Nesse caso, ao alterar os dados ou um script usado pelo capítulo sem mexer no `.qmd`, apague a pasta `_freeze/` antes de renderizar, ou os números antigos continuarão no PDF.
 
 ## Estrutura de arquivos
 
@@ -172,6 +172,6 @@ c) confira as referências geradas automaticamente com a NBR 6023 antes da vers�
 
 a) "quarto: comando não encontrado": o Quarto não foi instalado separadamente. Use o botão *Render Book* do RStudio ou instale o Quarto (@sec-instalacao-windows; @sec-instalacao-linux);
 b) "there is no package called...": falta um pacote do R. Rode de novo `R/instalar_pacotes.R`;
-c) "LaTeX Error: File ... not found" ou "font ... not found": falta um pacote LaTeX. Rode de novo `R/instalar_pacotes.R` ou, no Console do R, `tinytex::tlmgr_install("nome-do-pacote")`;
-d) "Citation ... not found" e "??" no PDF: a chave citada não existe no `referencias.bib`, ou o rótulo de uma figura, tabela ou seção está escrito errado;
-e) um número no texto não mudou depois de alterar os dados: apague a pasta `_freeze/` e renderize de novo.
+c) "LaTeX Error: File ... not found" ou "font ... not found": se o arquivo citado for uma imagem (`.png`, `.jpg`, `.pdf`), o caminho está errado (@sec-ilustracoes); se for um arquivo `.sty` ou uma fonte, falta um pacote LaTeX. Rode de novo `R/instalar_pacotes.R` ou, no Console do R, `tinytex::tlmgr_install("nome-do-pacote")`;
+d) "Citation ... not found" e "(?)" no PDF: a chave citada não existe no `referencias.bib`. Já "??" no lugar de "Figura 1" ou "Seção 2" indica um rótulo de figura, tabela, quadro ou seção escrito errado;
+e) um número no texto não mudou depois de alterar os dados: se você usa `freeze: auto`, apague a pasta `_freeze/` e renderize de novo.
