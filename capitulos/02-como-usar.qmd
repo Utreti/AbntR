@@ -131,6 +131,39 @@ d) listas de siglas e de símbolos: a de siglas em ordem alfabética, e a de sí
 
 As folhas pré-textuais são contadas a partir da folha de rosto, mas não numeradas. O número aparece a partir da introdução, em algarismos arábicos, no canto superior direito. A ficha catalográfica não é contada [@guiaicbs2025]. O modelo já faz essa contagem.
 
+### Adaptação ao tipo de trabalho {#sec-tipo-trabalho}
+
+O modelo vem configurado para uma dissertação de mestrado. Na folha de rosto e na folha de aprovação, a natureza do trabalho informa o tipo (tese, dissertação, trabalho de conclusão de curso ou outro), o objetivo (o grau pretendido), a instituição e a área de concentração [@abnt14724]. Para outro tipo de trabalho, confira os itens a seguir:
+
+a) natureza do trabalho: troque o texto no campo `natureza` do arquivo da instituição, se todos os trabalhos feitos com ele forem do mesmo tipo, ou no campo `natureza` do `_pretextual.yml`, se só este trabalho for diferente. O grau muda com o tipo de trabalho: bacharel ou licenciado em um TCC de graduação, especialista em uma monografia de especialização, mestre em uma dissertação e doutor em uma tese;
+b) instituição: em um TCC de graduação, em geral basta a universidade e o curso; ponha o nome do curso no campo `programa` e apague o campo `faculdade`, se a instituição não pedir;
+c) orientação: use `orientador` ou `orientadora` e, se houver, `coorientador` ou `coorientadora`; o rótulo na folha de rosto acompanha o campo usado;
+d) banca: liste os membros no campo `banca`, com o orientador no papel `Orientador`. A folha de aprovação é obrigatória [@abnt14724] e sempre aparece; se a instituição não pedir os nomes da banca, apague o campo `banca`, e a folha fica só com a natureza e a data de aprovação;
+e) ficha catalográfica: é obrigatória na versão final [@abnt14724], mas algumas instituições não a pedem em TCCs ou na versão enviada à banca. Nesse caso, apague a linha `ficha-catalografica` do `_pretextual.yml`, e a folha deixa de existir;
+f) resumo em língua estrangeira: o padrão é o inglês (*abstract*). Para outra língua, troque `resumo-estrangeiro-titulo`, `resumo-estrangeiro-babel` e `palavras-chave-estrangeiro-rotulo`, por exemplo para `Resumen`, `spanish` e `Palabras clave`.
+
+Os textos de natureza a seguir servem de ponto de partida; o texto exato costuma vir no regulamento do curso ou do programa, que deve ser seguido quando houver.
+
+```yaml
+# TCC de graduação
+natureza: >-
+  Trabalho de conclusão de curso apresentado ao Curso de Graduação em
+  Ciências Econômicas da Universidade Y, como requisito parcial para
+  obtenção do título de Bacharel em Ciências Econômicas.
+
+# Dissertação de mestrado
+natureza: >-
+  Dissertação apresentada ao Programa de Pós-Graduação em Economia da
+  Universidade Y, como requisito parcial para obtenção do título de
+  Mestre em Economia.
+
+# Tese de doutorado
+natureza: >-
+  Tese apresentada ao Programa de Pós-Graduação em Economia da
+  Universidade Y, como requisito parcial para obtenção do título de
+  Doutor em Economia.
+```
+
 ## Seus dados
 
 Guarde os arquivos de dados na pasta `dados/` e leia-os no código, sem nunca editá-los à mão. Para um arquivo CSV, por exemplo:
@@ -151,7 +184,7 @@ c) em `_quarto.yml`, troque `instituicoes/ppge-ufrgs.yml` pelo novo arquivo em `
 
 Os campos `faculdade` e `programa` são opcionais. Um logotipo pode ser incluído no alto da capa com o campo `logo`. Se a biblioteca da instituição exigir outro estilo de referências, basta indicar o arquivo CSL (*Citation Style Language*) no campo `csl`. Detalhes de aparência que não estão nos dados, como o estilo dos títulos de seção, ficam em `_extensions/abntr/abntr.tex`.
 
-O texto padrão da natureza do trabalho vem do arquivo da instituição, mas pode ser substituído pelo campo `natureza` do `_pretextual.yml`, por exemplo em uma tese de doutorado. A ficha catalográfica é gerada pela biblioteca da instituição: salve o PDF em `pretextual/ficha-catalografica.pdf`. Enquanto ele não existir, o documento mostra um espaço reservado com o endereço do sistema de geração da ficha.
+O texto padrão da natureza do trabalho vem do arquivo da instituição, mas pode ser substituído pelo campo `natureza` do `_pretextual.yml`, por exemplo em uma tese de doutorado (@sec-tipo-trabalho). A ficha catalográfica é gerada pela biblioteca da instituição: salve o PDF em `pretextual/ficha-catalografica.pdf`. Enquanto ele não existir, o documento mostra um espaço reservado com o endereço do sistema de geração da ficha.
 
 ## Referências com o Zotero {#sec-zotero}
 
